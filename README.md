@@ -80,6 +80,7 @@ npm run check:privacy  # fails if personal exports, backups, .env files or keys 
 npm run build
 npm run test:deploy    # 37 production checks in headless Chrome (needs Google Chrome installed;
                        # set CHROME_PATH=/path/to/chrome if it isn't found)
+npm run test:phone     # 17 checks of Save to Photos on a simulated phone (share sheet stubbed)
 ```
 
 ---
@@ -163,7 +164,7 @@ See `.env.example`. Never put secrets in a `VITE_`-prefixed variable: anything t
 Check these once on the live site, ideally on a computer and a phone:
 
 1. The tab reads **Bookmarked. — Your reading life, recapped.** with the bookmark icon.
-2. **Explore the demo** shows Alex Morgan's recap in all four styles; **Download PNG** saves a 1080 × 1350 image.
+2. **Explore the demo** shows Alex Morgan's recap in all four styles; **Download PNG** saves a 1080 × 1350 image on a computer. On a phone or tablet the button reads **Save to Photos**: it prepares every slide and opens the share sheet, where **Save N Images** puts the carousel in Photos (a normal download on iPhone lands in Files, which Instagram can't pick from). Where sharing isn't available, the same panel shows each full-size slide to press and hold.
 3. **My Library › Add book**, search *Project Hail Mary*: results and a cover appear (this is the first check that couldn't run inside the claude.ai viewer).
 4. **Import history** with your Goodreads or StoryGraph CSV, then **Find missing details**.
 5. Reload the page: the library is still there. **Back up library** downloads a `.json` file.
@@ -174,7 +175,7 @@ Check these once on the live site, ideally on a computer and a phone:
 
 ## Updating the app
 
-Edit files in `src/parts/` (or `public/`), run `npm run dev` to check, then `npm run check:privacy && npm run build && npm run test:deploy`, commit and push. Vercel redeploys automatically. To roll back, open the project in Vercel › **Deployments**, pick an earlier one and choose **Promote to Production**.
+Edit files in `src/parts/` (or `public/`), run `npm run dev` to check, then `npm run check:privacy && npm run build && npm run test:deploy && npm run test:phone`, commit and push. Vercel redeploys automatically. To roll back, open the project in Vercel › **Deployments**, pick an earlier one and choose **Promote to Production**.
 
 ---
 

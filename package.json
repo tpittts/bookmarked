@@ -12,7 +12,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "check:privacy": "node scripts/check-privacy.mjs",
-    "test:deploy": "node tests/deploy-check.mjs"
+    "test:deploy": "node tests/deploy-check.mjs",
+    "test:phone": "node tests/phone-save.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0",

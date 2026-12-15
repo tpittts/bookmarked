@@ -209,6 +209,12 @@ dialog p{margin:0 0 10px;color:var(--mute);font-size:15px}
 dialog .acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
 dialog.img{max-width:min(94vw,560px)}
 dialog.img img{display:block;width:100%;height:auto;border-radius:4px;margin-top:6px}
+dialog.save{width:min(94vw,560px)}
+dialog.save .dbody{max-height:92dvh;display:flex;flex-direction:column}
+.save-list{overflow:auto;min-height:0;display:grid;gap:14px;margin-top:4px;-webkit-overflow-scrolling:touch}
+.save-list figure{margin:0}
+.save-list img{display:block;width:100%;height:auto;border-radius:4px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.save-list figcaption{font-size:13px;color:var(--mute);margin-top:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-size:15px;max-width:min(92vw,560px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .toast.bad{background:var(--err);color:#fff}
@@ -1000,5 +1006,6 @@ ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5p
 </div>
 
 <dialog id="ask"><div class="dbody"><h2 id="ask-h"></h2><p id="ask-p"></p><div class="acts"><button class="btn" id="ask-no">Cancel</button><button class="btn pri" id="ask-yes">Continue</button></div></div></dialog>
+<dialog id="savedlg" class="img save" aria-labelledby="save-h"><div class="dbody"><h2 id="save-h">Save to Photos</h2><p id="save-p" aria-live="polite"></p><div class="save-list" id="save-list"></div><div class="acts"><button class="btn" id="save-close">Done</button><button class="btn pri" id="save-share" hidden>Save to Photos</button></div></div></dialog>
 <dialog id="imgdlg" class="img"><div class="dbody"><h2>Save your slide</h2><p id="img-p"></p><img id="img-out" alt=""><div class="acts"><button class="btn pri" id="img-close">Done</button></div></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

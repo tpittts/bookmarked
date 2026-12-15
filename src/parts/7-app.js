@@ -291,8 +291,61 @@ async function exportSlide(s, i){
   } catch (x) { toast(`Couldn’t create the PNG. ${x && x.message ? x.message : ''}`, true); }
   finally { busy = false; btns.forEach(b => { b.textContent = b.dataset.t; }); labels(); $('lbdl').disabled = false; }
 }
-$('dl').addEventListener('click', () => exportSlide(state.s, state.i));
-$('lbdl').addEventListener('click', () => state.lb && exportSlide(state.lb.s, state.lb.i));
+/* Save to Photos (phones and tablets). A normal download on iPhone lands in Files, which Instagram
+   can't pick from, so touch devices render the slides first and then hand them to the system share
+   sheet ("Save N Images" puts them in Photos). The share call runs on its own tap, after rendering,
+   because iOS only opens the sheet straight from a tap. Where sharing files isn't possible (older
+   phones, or a view that blocks it) the same panel shows each full-size PNG to press and hold.
+   Computers keep the direct PNG download above. */
+const TOUCH = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (x) { return false; } })();
+const canShareFiles = files => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({files})); } catch (x) { return false; } };
+const SHARE = TOUCH && canShareFiles([new File([new Blob(['x'], {type:'image/png'})], 'bookmarked.png', {type:'image/png'})]);
+let saveFiles = [], saveUrls = [];
+function clearSave(){ saveUrls.forEach(u => URL.revokeObjectURL(u)); saveUrls = []; saveFiles = []; $('save-list').innerHTML = ''; }
+const holdTip = n => `Press and hold ${n > 1 ? 'each slide' : 'the slide'} and choose Add to Photos (or Save Image). ${n > 1 ? 'Each one is' : 'It’s'} the full 1080 × 1350 PNG.`;
+async function saveToPhotos(s, idxs){
+  if (!D || busy || !idxs.length) return;
+  if (idxs.some(i => SLIDES[DECK[i]].id === 'twist') && D.story.warnEdit && !await ask('Check your Plot Twist first?', `Your numbers changed after you edited this headline. The slide’s evidence is current (${D.story.ins.evidence.stmt}), but your wording may not be. Save it anyway?`, 'Save anyway')) return;
+  busy = true; clearSave();
+  const n = idxs.length;
+  $('save-h').textContent = n > 1 ? 'Save your carousel' : 'Save your slide';
+  $('save-share').hidden = true;
+  if (!$('savedlg').open) $('savedlg').showModal();
+  try {
+    for (let j = 0; j < n; j++) {
+      const i = idxs[j];
+      $('save-p').textContent = n > 1 ? `Preparing slide ${j+1} of ${n}…` : 'Preparing your slide…';
+      const blob = await renderPNG(s, DECK[i]);
+      const name = fileName(s, i), url = URL.createObjectURL(blob);
+      saveFiles.push(new File([blob], name, {type:'image/png'})); saveUrls.push(url);
+      const fig = document.createElement('figure');
+      fig.innerHTML = `<img alt="${e(slideName(DECK[i], D))}, ${e(SYSTEMS[s].name)}, 1080 by 1350 pixels"><figcaption>${i+1} / ${DECK.length} · ${e(slideName(DECK[i], D))}</figcaption>`;
+      fig.firstElementChild.src = url; $('save-list').appendChild(fig);
+    }
+    const share = SHARE && canShareFiles(saveFiles);
+    $('save-share').hidden = !share;
+    $('save-share').textContent = n > 1 ? `Save all ${n} to Photos` : 'Save to Photos';
+    $('save-p').textContent = share
+      ? `Tap ${n > 1 ? `Save all ${n} to Photos` : 'Save to Photos'}, then choose ${n > 1 ? `Save ${n} Images` : 'Save Image'} on the share sheet. You can also press and hold any slide below and choose Add to Photos.`
+      : holdTip(n);
+    if (share) $('save-share').focus();
+  } catch (x) { $('save-p').textContent = `Couldn’t create the ${n > 1 ? 'PNGs' : 'PNG'}. ${x && x.message ? x.message : ''}`; }
+  finally { busy = false; }
+}
+$('save-share').addEventListener('click', async () => {
+  if (!saveFiles.length) return;
+  try { await navigator.share({files: saveFiles}); }
+  catch (x) {
+    if (x && x.name === 'AbortError') return;   // the share sheet was closed without choosing anything
+    $('save-share').hidden = true;
+    $('save-p').textContent = 'Sharing isn’t available in this view. ' + holdTip(saveFiles.length);
+  }
+});
+$('save-close').addEventListener('click', () => $('savedlg').close());
+$('savedlg').addEventListener('close', clearSave);
+if (TOUCH) { $('dl').textContent = 'Save to Photos'; $('lbdl').textContent = 'Save to Photos'; $('dl').title = 'Save the whole carousel to Photos, or share it'; $('lbdl').title = 'Save this slide to Photos, or share it'; }
+$('dl').addEventListener('click', () => TOUCH ? saveToPhotos(state.s, DECK.map((_, i) => i)) : exportSlide(state.s, state.i));
+$('lbdl').addEventListener('click', () => state.lb && (TOUCH ? saveToPhotos(state.lb.s, [state.lb.i]) : exportSlide(state.lb.s, state.lb.i)));
 $('img-close').addEventListener('click', () => { $('imgdlg').close(); URL.revokeObjectURL($('img-out').src); });
 
 /* =====================================================================
