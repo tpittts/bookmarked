@@ -1,0 +1,817 @@
+{
+"size": 33,
+"entries": [
+{
+"key": "/books/OL63507642M",
+"title": "Der Astronaut — Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 560,
+"publishers": [
+"Heyne"
+],
+"publish_date": "18.02.2026",
+"physical_format": "Taschenbuch",
+"isbn_13": [
+"9783453324329"
+],
+"covers": [
+15415513
+],
+"languages": [
+{
+"key": "/languages/ger"
+}
+]
+},
+{
+"key": "/books/OL62426553M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 497,
+"publishers": [
+"Ballantine Books"
+],
+"publish_date": "2022-10-04",
+"physical_format": "Paperback",
+"isbn_13": [
+"9780593135228"
+],
+"isbn_10": [
+"0593135229"
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL62218708M",
+"title": "Proyecto Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"B de Bolsillo"
+],
+"publish_date": "18 de enero de 2024",
+"isbn_13": [
+"9788413148465"
+],
+"isbn_10": [
+"8413148464"
+],
+"covers": [
+15234773
+]
+},
+{
+"key": "/books/OL62032361M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 517,
+"publishers": [
+"Xander Uitgevers B.V."
+],
+"publish_date": "1 May 2021",
+"physical_format": "ebook",
+"isbn_13": [
+"9789401614085"
+],
+"isbn_10": [
+"9401614083"
+],
+"covers": [
+15223405
+],
+"languages": [
+{
+"key": "/languages/dut"
+}
+]
+},
+{
+"key": "/books/OL47110121M",
+"title": "Proyecto Hail Mary [Paperback] Weir, And",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 543,
+"physical_format": "paperback",
+"isbn_13": [
+"9786073802536"
+],
+"isbn_10": [
+"6073802536"
+],
+"covers": [
+13488956
+]
+},
+{
+"key": "/books/OL61717680M",
+"title": "프로젝트 해일메리",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"RHK"
+],
+"publish_date": "2021-05-04",
+"isbn_13": [
+"9788925588735"
+],
+"covers": [
+15216589
+],
+"languages": [
+{
+"key": "/languages/kor"
+}
+]
+},
+{
+"key": "/books/OL61717677M",
+"title": "프로젝트 해일메리",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"RHK"
+],
+"publish_date": "2021-05-04",
+"isbn_13": [
+"9788925588735"
+]
+},
+{
+"key": "/books/OL39218015M",
+"title": "Devoradores de estrelas",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 424,
+"publishers": [
+"Suma"
+],
+"publish_date": "2021",
+"physical_format": "paperback",
+"isbn_13": [
+"9788556511218"
+],
+"isbn_10": [
+"855651121X"
+],
+"covers": [
+15133841
+],
+"languages": [
+{
+"key": "/languages/por"
+}
+]
+},
+{
+"key": "/books/OL60855498M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 496,
+"publishers": [
+"Penguin Books, Limited"
+],
+"publish_date": "2025-12-04",
+"physical_format": "paperback",
+"isbn_13": [
+"9781804953693"
+],
+"covers": [
+15236532
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL38225779M",
+"title": "Project Hair Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 493,
+"publishers": [
+"Yilin Press"
+],
+"publish_date": "Sep 01, 2021",
+"physical_format": "paperback",
+"isbn_13": [
+"9787544787352"
+],
+"isbn_10": [
+"7544787354"
+],
+"covers": [
+14248233
+]
+},
+{
+"key": "/books/OL61253282M",
+"title": "Projet Dernière Chance",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 480,
+"publishers": [
+"Bragelonne"
+],
+"publish_date": "2021",
+"physical_format": "Grand format",
+"isbn_13": [
+"9791028119676"
+],
+"covers": [
+15167805
+],
+"languages": [
+{
+"key": "/languages/fre"
+}
+]
+},
+{
+"key": "/books/OL57487091M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Audible Studios"
+],
+"publish_date": "2021-05-04",
+"physical_format": "Audible eAudiobook",
+"covers": [
+14837125
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL57487090M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Audible Studios"
+],
+"publish_date": "2021-05-04"
+},
+{
+"key": "/books/OL42892716M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Xander Uitgevers B.V."
+],
+"publish_date": "May 21, 2021",
+"physical_format": "paperback",
+"isbn_13": [
+"9789401614078"
+],
+"isbn_10": [
+"9401614075"
+],
+"covers": [
+13199102
+]
+},
+{
+"key": "/books/OL51671889M",
+"title": "Operaatio Ave Maria",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Into Kustannus Oy"
+],
+"publish_date": "2022",
+"physical_format": "E-book",
+"isbn_13": [
+"9789523930001"
+],
+"covers": [
+14619264
+],
+"languages": [
+{
+"key": "/languages/fin"
+}
+]
+},
+{
+"key": "/books/OL51695566M",
+"title": "Der Astronaut",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 560,
+"publishers": [
+"Heyne Verlag"
+],
+"publish_date": "May 10, 2021",
+"physical_format": "perfect paperback",
+"isbn_13": [
+"9783453321342"
+],
+"isbn_10": [
+"3453321340"
+],
+"covers": [
+14626267
+],
+"languages": [
+{
+"key": "/languages/ger"
+}
+]
+},
+{
+"key": "/books/OL51645790M",
+"title": "Der Astronaut",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 555,
+"publishers": [
+"Heyne"
+],
+"publish_date": "15.03.2023",
+"isbn_13": [
+"9783453322837"
+],
+"covers": [
+14615813
+],
+"languages": [
+{
+"key": "/languages/ger"
+}
+]
+},
+{
+"key": "/books/OL50528652M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 476,
+"publishers": [
+"Ballentine Books"
+],
+"publish_date": "2021",
+"physical_format": "Paperback",
+"isbn_13": [
+"9780593355275"
+],
+"covers": [
+14567764
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL39473609M",
+"title": "Proiectul Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Nemira"
+],
+"publish_date": "May 07, 2021",
+"physical_format": "hardcover",
+"isbn_13": [
+"9786064310996"
+],
+"isbn_10": [
+"6064310995"
+]
+},
+{
+"key": "/books/OL37753153M",
+"title": "Projekt Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 512,
+"publishers": [
+"Muza"
+],
+"publish_date": "Mar 12, 2021",
+"physical_format": "paperback",
+"isbn_13": [
+"9788328716803"
+],
+"isbn_10": [
+"8328716801"
+],
+"covers": [
+13442034
+]
+},
+{
+"key": "/books/OL38627505M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 496,
+"publishers": [
+"Ballantine Books"
+],
+"publish_date": "Oct 04, 2022",
+"physical_format": "paperback",
+"isbn_13": [
+"9780593135228"
+],
+"isbn_10": [
+"0593135229"
+],
+"covers": [
+14548865
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL37809108M",
+"title": "Uppdrag Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Bookmark Förlag"
+],
+"publish_date": "2021",
+"physical_format": "Audiobook",
+"isbn_13": [
+"9789189298323"
+]
+},
+{
+"key": "/books/OL35415112M",
+"title": "Kurtulus Projesi",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 536,
+"publishers": [
+"Ithaki Yayinlari"
+],
+"publish_date": "Oct 31, 2021",
+"physical_format": "paperback",
+"isbn_13": [
+"9786257442398"
+],
+"isbn_10": [
+"6257442397"
+],
+"covers": [
+12257067
+],
+"languages": [
+{
+"key": "/languages/tur"
+}
+]
+},
+{
+"key": "/books/OL32849663M",
+"title": "Proyecto Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 406,
+"publishers": [
+"Nova"
+],
+"publish_date": "Aug 24, 2021",
+"physical_format": "paperback",
+"isbn_13": [
+"9788418037016"
+],
+"isbn_10": [
+"8418037016"
+],
+"covers": [
+11482074
+],
+"languages": [
+{
+"key": "/languages/spa"
+}
+]
+},
+{
+"key": "/books/OL32569151M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Del Rey"
+],
+"publish_date": "2021-05-04",
+"physical_format": "hardcover",
+"isbn_13": [
+"9781529100617"
+],
+"isbn_10": [
+"1529100615"
+],
+"covers": [
+11212360
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL32553390M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 496,
+"physical_format": "paperback",
+"isbn_13": [
+"9781529100624"
+],
+"isbn_10": [
+"1529100623"
+],
+"covers": [
+11200092
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL33833935M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Penguin Random House"
+],
+"publish_date": "2021",
+"isbn_13": [
+"9781473582583"
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL33924201M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 448,
+"publishers": [
+"Random House Publishing Group"
+],
+"publish_date": "2022",
+"isbn_13": [
+"9781529100631"
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL34156823M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 496,
+"publishers": [
+"Ballantine Books"
+],
+"publish_date": "2021-05-04",
+"physical_format": "eBook",
+"isbn_13": [
+"9780593135211"
+],
+"isbn_10": [
+"0593135210"
+],
+"covers": [
+15143363
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL35577396M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 496,
+"publishers": [
+"Penguin Books"
+],
+"publish_date": "2022",
+"physical_format": "Paperback",
+"isbn_13": [
+"9781529157468"
+],
+"covers": [
+14433087
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL32436340M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"publishers": [
+"Audible Studios on Brilliance "
+],
+"publish_date": "Jul 13, 2021",
+"physical_format": "audio cd",
+"isbn_13": [
+"9781713630296"
+],
+"isbn_10": [
+"171363029X"
+],
+"covers": [
+11471446
+]
+},
+{
+"key": "/books/OL30036715M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 496,
+"publishers": [
+"Ballantine Books"
+],
+"publish_date": "May 04, 2021",
+"physical_format": "hardcover",
+"isbn_13": [
+"9780593135204"
+],
+"isbn_10": [
+"0593135202"
+],
+"covers": [
+12455001
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+},
+{
+"key": "/books/OL29597011M",
+"title": "Project Hail Mary",
+"works": [
+{
+"key": "/works/OL21745884W"
+}
+],
+"number_of_pages": 794,
+"publishers": [
+"Random House Large Print"
+],
+"publish_date": "May 04, 2021",
+"physical_format": "paperback",
+"isbn_13": [
+"9780593395561"
+],
+"isbn_10": [
+"0593395565"
+],
+"covers": [
+15208263
+],
+"languages": [
+{
+"key": "/languages/eng"
+}
+]
+}
+],
+"_note": "Recorded 2026-12-14 from /works/OL21745884W/editions.json?limit=50 (33 editions), trimmed to the fields the app reads; three subtitles omitted."
+}

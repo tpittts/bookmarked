@@ -1,0 +1,7 @@
+﻿Exclusive Shelf,Title,My Rating,ISBN13,Author,Book Id,Extra Column,ISBN,Number of Pages,Date Read,My Review,Read Count,Binding
+read,"Eats, Shoots ""and"" Leaves: A Punctuation Story",4,="",Zoë Ångström-Ñúñez,2001,ignore me,"=""091000000X""",209,2025/12/31,"First line
+second line, with a comma
+""quoted"" third",1,Paperback
+read,"=HYPERLINK(""http://example.invalid"",""click"")",3,"=""""",Fiona Ó Briain,2002,,"=""""",,2026/01/15,,1,
+to-read,"<img src=x onerror=""window.__pwned=1"">",0,,Lee <b>Bold</b>,2003,,,,,,0,Hardcover
+read,"Mañana, Tal Vez",5,="",José Saramágo-Lee,2004,x,,312,2026/02/28,,1,ebook

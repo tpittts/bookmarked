@@ -1,0 +1,21 @@
+{
+  "name": "bookmarked",
+  "version": "0.4.3-beta",
+  "private": true,
+  "description": "Bookmarked. Your reading life, recapped. A local-first reading library and recap studio.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "test:deploy": "node tests/deploy-check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "vite": "^8.4.3"
+  }
+}

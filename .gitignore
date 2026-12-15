@@ -1,0 +1,28 @@
+# dependencies and build output
+node_modules/
+dist/
+.vercel/
+
+# environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# personal reading data: never commit exports, imports or backups
+*.csv
+*.tsv
+bookmarked-*.json
+bookmarked-*.png
+library*.json
+*backup*.json
+goodreads*
+storygraph*
+!tests/fixtures/**
+
+# logs and OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

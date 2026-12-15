@@ -1,0 +1,379 @@
+{
+ "app": "Bookmarked.",
+ "kind": "library-backup",
+ "schema": 2,
+ "exportedAt": "2026-12-14T12:00:00.000Z",
+ "coversIncluded": false,
+ "note": "FICTIONAL VERIFICATION FIXTURE (Phase 4.2 spec section 37). Books A\u2013M are made up. Not real reading data.",
+ "works": [
+  {
+   "id": "wA",
+   "title": "Book A",
+   "authors": [
+    "Fixture Author One"
+   ],
+   "genre": "Thriller"
+  },
+  {
+   "id": "wB",
+   "title": "Book B",
+   "authors": [
+    "Fixture Author Two"
+   ],
+   "genre": "Thriller"
+  },
+  {
+   "id": "wC",
+   "title": "Book C",
+   "authors": [
+    "Fixture Author Three"
+   ],
+   "genre": "Fantasy"
+  },
+  {
+   "id": "wD",
+   "title": "Book D",
+   "authors": [
+    "Fixture Author Four"
+   ],
+   "genre": "Historical fiction"
+  },
+  {
+   "id": "wE",
+   "title": "Book E",
+   "authors": [
+    "Fixture Author Five"
+   ],
+   "genre": "Historical fiction"
+  },
+  {
+   "id": "wF",
+   "title": "Book F",
+   "authors": [
+    "Fixture Author Six"
+   ],
+   "genre": "Historical fiction"
+  },
+  {
+   "id": "wG",
+   "title": "Book G",
+   "authors": [
+    "Fixture Author Seven"
+   ],
+   "genre": "Thriller"
+  },
+  {
+   "id": "wH",
+   "title": "Book H",
+   "authors": [
+    "Fixture Author Eight"
+   ],
+   "genre": "Fantasy"
+  },
+  {
+   "id": "wI",
+   "title": "Book I",
+   "authors": [
+    "Fixture Author Nine"
+   ],
+   "genre": "Nonfiction"
+  },
+  {
+   "id": "wJ",
+   "title": "Book J",
+   "authors": [
+    "Fixture Author Ten"
+   ],
+   "genre": "Thriller"
+  },
+  {
+   "id": "wK",
+   "title": "Book K",
+   "authors": [
+    "Fixture Author Eleven"
+   ],
+   "genre": "Literary fiction"
+  },
+  {
+   "id": "wL",
+   "title": "Book L",
+   "authors": [
+    "Fixture Author Twelve"
+   ],
+   "genre": "Romance"
+  },
+  {
+   "id": "wM",
+   "title": "Book M",
+   "authors": [
+    "Fixture Author Thirteen"
+   ],
+   "genre": "Mystery"
+  }
+ ],
+ "editions": [
+  {
+   "id": "eA0",
+   "workId": "wA",
+   "format": "physical",
+   "pages": 320
+  },
+  {
+   "id": "eB1",
+   "workId": "wB",
+   "format": "ebook",
+   "pages": 280
+  },
+  {
+   "id": "eC2",
+   "workId": "wC",
+   "format": "audiobook",
+   "audioMin": 720
+  },
+  {
+   "id": "eD3",
+   "workId": "wD",
+   "format": "physical",
+   "pages": 400
+  },
+  {
+   "id": "eE4",
+   "workId": "wE",
+   "format": "physical",
+   "pages": 360
+  },
+  {
+   "id": "eF5",
+   "workId": "wF",
+   "format": "ebook"
+  },
+  {
+   "id": "eG6",
+   "workId": "wG",
+   "format": "physical",
+   "pages": 500
+  },
+  {
+   "id": "eA2",
+   "workId": "wA",
+   "format": "audiobook",
+   "audioMin": 600
+  },
+  {
+   "id": "eH8",
+   "workId": "wH",
+   "format": "mixed",
+   "pages": 150,
+   "audioMin": 360
+  },
+  {
+   "id": "eI9",
+   "workId": "wI",
+   "format": "physical",
+   "pages": 200
+  },
+  {
+   "id": "eJ10",
+   "workId": "wJ",
+   "format": "ebook",
+   "pages": 310
+  },
+  {
+   "id": "eK11",
+   "workId": "wK",
+   "format": "physical",
+   "pages": 290
+  },
+  {
+   "id": "eL12",
+   "workId": "wL",
+   "format": "physical"
+  },
+  {
+   "id": "eM13",
+   "workId": "wM",
+   "format": "physical",
+   "pages": 250
+  }
+ ],
+ "readings": [
+  {
+   "id": "rA0",
+   "workId": "wA",
+   "editionId": "eA0",
+   "status": "completed",
+   "format": "physical",
+   "finished": {
+    "y": 2026,
+    "m": 1,
+    "d": 10
+   },
+   "rating": 4,
+   "fullPages": true
+  },
+  {
+   "id": "rB0",
+   "workId": "wB",
+   "editionId": "eB1",
+   "status": "completed",
+   "format": "ebook",
+   "finished": {
+    "y": 2026,
+    "m": 1,
+    "d": 20
+   },
+   "rating": 3.5,
+   "fullPages": true
+  },
+  {
+   "id": "rC0",
+   "workId": "wC",
+   "editionId": "eC2",
+   "status": "completed",
+   "format": "audiobook",
+   "finished": {
+    "y": 2026,
+    "m": 2,
+    "d": 5
+   },
+   "rating": 5,
+   "fullAudio": true,
+   "listenMin": 480
+  },
+  {
+   "id": "rD0",
+   "workId": "wD",
+   "editionId": "eD3",
+   "status": "completed",
+   "format": "physical",
+   "finished": {
+    "y": 2026,
+    "m": 2,
+    "d": 18
+   },
+   "rating": 5,
+   "fullPages": true
+  },
+  {
+   "id": "rE0",
+   "workId": "wE",
+   "editionId": "eE4",
+   "status": "completed",
+   "format": "physical",
+   "finished": {
+    "y": 2026,
+    "m": 3,
+    "d": 2
+   },
+   "rating": 4.5,
+   "fullPages": true
+  },
+  {
+   "id": "rF0",
+   "workId": "wF",
+   "editionId": "eF5",
+   "status": "completed",
+   "format": "ebook",
+   "finished": {
+    "y": 2026,
+    "m": 3,
+    "d": 15
+   },
+   "rating": 4.75
+  },
+  {
+   "id": "rG0",
+   "workId": "wG",
+   "editionId": "eG6",
+   "status": "completed",
+   "format": "physical",
+   "finished": {
+    "y": 2026,
+    "m": 4,
+    "d": null
+   },
+   "fullPages": true
+  },
+  {
+   "id": "rA2",
+   "workId": "wA",
+   "editionId": "eA2",
+   "status": "completed",
+   "format": "audiobook",
+   "finished": {
+    "y": 2026,
+    "m": 5,
+    "d": null
+   },
+   "rating": 4.5,
+   "reread": true,
+   "fullAudio": true
+  },
+  {
+   "id": "rH0",
+   "workId": "wH",
+   "editionId": "eH8",
+   "status": "completed",
+   "format": "mixed",
+   "finished": {
+    "y": 2026,
+    "m": 6,
+    "d": null
+   },
+   "fullPages": true,
+   "fullAudio": true
+  },
+  {
+   "id": "rI0",
+   "workId": "wI",
+   "editionId": "eI9",
+   "status": "completed",
+   "format": "physical",
+   "finished": {
+    "y": 2026,
+    "m": null,
+    "d": null
+   },
+   "rating": 4,
+   "fullPages": true
+  },
+  {
+   "id": "rJ0",
+   "workId": "wJ",
+   "editionId": "eJ10",
+   "status": "dnf",
+   "format": "ebook",
+   "abandoned": {
+    "y": 2026,
+    "m": 7,
+    "d": null
+   },
+   "pagesRead": 80
+  },
+  {
+   "id": "rK0",
+   "workId": "wK",
+   "editionId": "eK11",
+   "status": "reading",
+   "format": "physical",
+   "pagesRead": 40
+  },
+  {
+   "id": "rL0",
+   "workId": "wL",
+   "editionId": "eL12",
+   "status": "want",
+   "format": "physical"
+  },
+  {
+   "id": "rM0",
+   "workId": "wM",
+   "editionId": "eM13",
+   "status": "completed",
+   "format": "physical",
+   "fullPages": true
+  }
+ ],
+ "imports": [],
+ "covers": {}
+}

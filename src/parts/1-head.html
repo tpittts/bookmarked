@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmarked. — Your reading life, recapped.</title>
+<meta name="description" content="Bookmarked. turns your reading into a recap worth posting. Keep a private reading library, import your Goodreads or StoryGraph history, and download 1080 × 1350 recap slides in four art directions. Everything stays in your browser.">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17171A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bookmarked.">
+<meta property="og:title" content="Bookmarked. — Your reading life, recapped.">
+<meta property="og:description" content="Turn a month, a year or your whole reading history into a carousel worth posting. Local-first: your library stays in your browser.">
+<meta property="og:url" content="%SITE_URL%/">
+<meta property="og:image" content="%SITE_URL%/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bookmarked. Your reading life, recapped.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bookmarked. — Your reading life, recapped.">
+<meta name="twitter:description" content="Turn your reading into a carousel worth posting. Local-first: your library stays in your browser.">
+<meta name="twitter:image" content="%SITE_URL%/og-image.png">
+<script src="fonts.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#17171A);--panel:light-dark(#EFECE5,#202024);--card:light-dark(#FFFFFF,#1D1D21);--ink:light-dark(#1C1C1E,#EDEBE6);--mute:light-dark(#67645E,#A19E97);--line:light-dark(#DDD9D0,#34343A);--acc:light-dark(#1C1C1E,#EDEBE6);--err:light-dark(#B3261E,#FF8A80);--ok:light-dark(#2F6B3A,#8FD19E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- app chrome ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:flex-start;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.mark i{display:block;width:12px;height:24px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);margin-top:3px}
+.mark small{font-weight:400;font-size:14px;color:var(--mute);letter-spacing:0;align-self:center;margin-left:4px}
+.mark .beta{align-self:center;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:2px}
+@media (max-width:480px){.mark .beta{display:none}}
+.sitefoot{padding:22px 20px 34px;border-top:1px solid var(--line);margin-top:24px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.sitefoot p{margin:0;max-width:760px}
+.sitefoot b{color:var(--ink);font-weight:600}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.seg{display:inline-flex;background:var(--panel);border-radius:6px;padding:3px}
+.seg button{padding:8px 14px;border-radius:4px;font-size:15px;font-weight:500;color:var(--mute);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);font-size:15px;font-weight:600;background:var(--card)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{opacity:.9}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:36px}
+.status{font-size:13px;color:var(--mute)}
+
+/* ---------- start screen ---------- */
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:48px 0 56px}
+.start h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;font-weight:600}
+.start p.lede{margin:0 0 28px;color:var(--mute);max-width:52ch;font-size:17px}
+.choices{display:grid;gap:12px;max-width:520px}
+.choice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;text-align:left;padding:18px 20px;border-radius:8px;border:1px solid var(--line);background:var(--card);transition:border-color .2s}
+.choice:hover{border-color:var(--ink)}
+.choice b{font-size:19px;font-weight:600}
+.choice span{grid-column:1;color:var(--mute);font-size:15px;line-height:1.4}
+.choice em{grid-row:1/span 2;grid-column:2;font-style:normal;font-size:22px}
+.choice.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choice.pri span{color:inherit;opacity:.75}
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.covers .frame{cursor:default;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.covers figure{margin:0}.covers figure:nth-child(even){transform:translateY(28px)}
+.covers figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+@media(max-width:900px){.start{grid-template-columns:1fr;padding-top:28px;gap:28px}.covers{order:-1}}
+
+/* ---------- studio layout ---------- */
+.mtabs{display:none}
+.studio{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:36px;padding:22px 0 40px;align-items:start}
+.pane-preview{position:sticky;top:12px}
+@media(max-width:960px){
+  .studio{grid-template-columns:1fr;gap:16px;padding-top:12px}
+  .pane-preview{position:static}
+  .mtabs{display:flex;position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+  .mtabs .seg{width:100%}.mtabs .seg button{flex:1}
+  .studio[data-tab=edit] .pane-preview{display:none}
+  .studio[data-tab=preview] .pane-form{display:none}
+}
+
+/* ---------- form ---------- */
+.banner{border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.45;margin-bottom:14px;background:var(--panel)}
+.banner b{display:block;font-size:16px;margin-bottom:2px}
+.banner .btn{margin-top:10px}
+.banner.warn{background:light-dark(#FBEAE8,#3A1F1D);color:var(--ink)}
+.sec{border-top:1px solid var(--line)}
+.sec:last-of-type{border-bottom:1px solid var(--line)}
+.sec>summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;padding:16px 2px;cursor:pointer}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary .no{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sec>summary h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.sec>summary .sum{grid-column:2;font-size:14px;color:var(--mute);line-height:1.35}
+.sec>summary::after{content:"+";grid-row:1;grid-column:3;font-size:22px;line-height:1;color:var(--mute)}
+.sec[open]>summary::after{content:"–"}
+.sec .body{padding:0 2px 22px;display:grid;gap:14px}
+.fld{display:grid;gap:5px}
+.fld>label,.fld>.lab,legend{font-size:15px;font-weight:600}
+.opt{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.req{font-weight:600;font-size:12px;margin-left:6px;padding:1px 6px;border-radius:3px;background:var(--panel)}
+.help{font-size:13.5px;color:var(--mute);line-height:1.4;margin:0}
+input[type=text],input[type=search],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;min-height:72px;line-height:1.4}
+input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+input:disabled,select:disabled,textarea:disabled{opacity:.75;background:var(--panel)}
+.err{color:var(--err);font-size:13.5px;line-height:1.35;margin:0}
+.err:empty{display:none}
+.note{color:var(--mute);font-size:13.5px;line-height:1.35;margin:0}
+.note:empty{display:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.dur{display:flex;align-items:center;gap:8px}
+.dur input{width:96px}.dur span{color:var(--mute);font-size:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:15px;background:var(--card)}
+.radios label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.radios input{accent-color:var(--ink);width:16px;height:16px;margin:0}
+.sub{border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.sub>summary{padding:12px 14px;font-weight:600;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sub>summary span{font-weight:400;font-size:13px;color:var(--mute)}
+.sub .inner{padding:0 14px 14px;display:grid;gap:12px}
+.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grows{display:grid;gap:8px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:8px;align-items:start}
+.grow .x{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);font-size:18px;color:var(--mute)}
+.grow .x:hover{color:var(--ink);border-color:var(--mute)}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:8px;font-size:13px;color:var(--mute)}
+.examples{display:flex;flex-wrap:wrap;gap:8px}
+.examples button{text-align:left;font-size:14px;line-height:1.35;padding:8px 12px;border-radius:6px;border:1px dashed var(--line);background:var(--card);min-height:44px}
+.examples button:hover{border-color:var(--ink)}
+.count{font-size:12.5px;color:var(--mute);text-align:right}
+.calc{margin-top:22px;border-radius:8px;background:var(--panel);padding:18px 18px 8px}
+.calc h2{margin:0 0 2px;font-size:19px;font-weight:600}
+.calc>p{margin:0 0 10px;font-size:13.5px;color:var(--mute)}
+.calc dl{margin:0;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);border-top:1px solid var(--line)}
+.calc dt,.calc dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.calc dt{color:var(--mute);padding-right:10px}
+.calc dd b{font-weight:700;font-variant-numeric:tabular-nums}
+.calc .none{padding:10px 0 14px;color:var(--mute);font-size:14.5px}
+
+/* ---------- preview pane ---------- */
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 0 12px}
+.sty{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:7px;border-radius:6px;border:1px solid transparent;transition:background .25s,border-color .25s}
+.sty:hover{background:var(--panel)}
+.sty[aria-pressed=true]{background:var(--panel);border-color:var(--ink)}
+.sty b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
+.sty .frame{cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+@media(max-width:1180px) and (min-width:961px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 10px}
+.pos{display:flex;align-items:baseline;gap:10px;font-size:15px;flex-wrap:wrap}
+.pos b{font-weight:600;font-size:17px}
+.pos em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:6px}
+.nav{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:21px;transition:background .2s,opacity .2s}
+.nav:hover{background:var(--panel)}
+.nav:disabled{opacity:.25;cursor:default}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.cell{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:4px 4px 10px}
+.cell .frame{width:min(100%,560px,max(260px,calc((100svh - 290px)*.8)))}
+.empty{width:min(100%,560px,max(260px,calc((100svh - 290px)*.8)));aspect-ratio:4/5;border:1.5px dashed var(--line);border-radius:4px;display:grid;place-content:center;text-align:center;padding:30px;color:var(--mute);gap:8px}
+.empty b{color:var(--ink);font-size:19px;font-weight:600}
+.dots{display:flex;justify-content:center;gap:4px;padding:4px 0 0}
+.dots button{width:36px;height:32px;display:grid;place-items:center}
+.dots button::after{content:"";width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .3s}
+.dots button[aria-current=true]::after{background:var(--ink)}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile figcaption{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding-top:8px;color:var(--mute)}
+.tile figcaption b{color:var(--ink);font-weight:600}
+.tile{margin:0}
+.tile.on .frame{outline:2px solid var(--ink);outline-offset:4px}
+.hint{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 0;margin:0}
+@media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid6{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:620px){.stage{grid-template-columns:1fr}.stage .nav{display:none}.seg button{padding:8px 11px}}
+
+/* ---------- lightbox, dialogs, toast ---------- */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,14,16,.92);display:grid;grid-template-rows:auto minmax(0,1fr);opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:#EDEBE6;font-size:15px;gap:12px;flex-wrap:wrap}
+.lb header b{font-weight:600}
+.lb header .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.lb .x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:20px;color:#fff}
+.lb .body{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;padding:0 12px 18px;min-height:0}
+.lb .nav{color:#fff;border-color:rgba(255,255,255,.3)}
+.lb .nav:hover{background:rgba(255,255,255,.1)}
+.lb .hold{display:grid;place-items:center;height:100%;min-height:0}
+.lb .frame{width:min(100%,calc((100svh - 110px)*.8),1080px);cursor:default}
+@media(max-width:620px){.lb .body{grid-template-columns:40px minmax(0,1fr) 40px;padding:0 4px 12px;gap:2px}.lb .nav{width:38px;height:38px}}
+dialog{border:0;border-radius:10px;padding:0;max-width:min(92vw,480px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(14,14,16,.55)}
+dialog .dbody{padding:22px 22px 18px}
+dialog h2{margin:0 0 8px;font-size:20px;font-weight:600}
+dialog p{margin:0 0 10px;color:var(--mute);font-size:15px}
+dialog .acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+dialog.img{max-width:min(94vw,560px)}
+dialog.img img{display:block;width:100%;height:auto;border-radius:4px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-size:15px;max-width:min(92vw,560px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:var(--err);color:#fff}
+/* ---------- Phase 4.2: recap from the library ---------- */
+.choice.ghost{background:transparent}
+.lr-card{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:14px 16px 16px;margin-bottom:14px}
+.lr-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lr-h h2{margin:0;font-size:17px;font-weight:600}
+.lr-kinds{display:flex;width:100%;margin-bottom:12px}.lr-kinds button{flex:1;padding:8px 6px;font-size:14.5px}
+.lr-persel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lr-persel input[type=date]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px}
+.lr-src b{display:inline;font-size:16px}
+.lr-src .lr-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:3px;background:var(--ink);color:var(--bg);margin-right:8px;vertical-align:1px}
+.lr-cov{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.lr-cov li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.lr-cov li:last-child{border-bottom:0}
+.lr-cov .k{color:var(--ink)}.lr-cov .v{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
+.lr-cov .v b{color:var(--ink)}
+.lr-cov small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+.lr-meter{grid-column:1/-1;height:4px;border-radius:2px;background:var(--panel);overflow:hidden}.lr-meter i{display:block;height:100%;background:var(--ink)}
+.lr-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.calc .src{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:1px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.calc .src.ov{background:light-dark(#E4EEF9,#1D2A3A);color:light-dark(#1F4E8A,#9CC3F5);border-color:transparent}
+.calc .src.es{background:light-dark(#FCEFD9,#3A2E17);color:light-dark(#7A4B00,#F2C46D);border-color:transparent}
+.calc .src.in{background:light-dark(#F2ECE2,#2B2824);color:var(--mute)}
+.calc .adj{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-left:8px;color:var(--mute);min-height:28px}
+.calc .ovf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.calc .ovf input{width:120px;min-height:38px;padding:6px 10px}
+.calc dd .sub2{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.lr-recs{width:100%;border-collapse:collapse;font-size:14px}
+.lr-recs th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
+.lr-recs td{padding:7px 6px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.lr-recs td:first-child{width:28px}.lr-recs input{width:18px;height:18px;accent-color:var(--ink);margin:2px 0 0}
+.lr-recs tr.off td{opacity:.5}
+.lr-recs .t{font-weight:600}.lr-recs .m{color:var(--mute);font-size:13px}
+.lr-recs button{font-size:13px;text-decoration:underline;text-underline-offset:2px;color:var(--mute)}
+.lr-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
+#pg-lib .chk small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+#pg-lib .chk{align-items:flex-start}#pg-lib .chk input{margin-top:3px}
+.sl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sl-row:last-child{border-bottom:0}
+.sl-row b{font-size:15px;font-weight:600}.sl-row .sp{grid-column:1;font-size:13px;color:var(--mute);line-height:1.35}
+.sl-row .seg{grid-row:1/span 2;grid-column:2}.sl-row .seg button{min-height:34px;padding:4px 10px;font-size:13.5px}
+.sl-row.fixed .seg{visibility:hidden}
+.sl-row .no2{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;margin-right:6px}
+.hl-row{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.hl-row input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.hl-row .cv{width:34px;height:50px}
+.lr-sub{margin:16px 0 4px;font-size:14px;font-weight:600}
+.sl-row.na b{color:var(--mute)}
+#lr-empty{margin-top:4px}
+.lr-src p{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
+.lr-und{grid-column:1/-1}.lr-und .m{color:var(--mute)}
+.hl-row b{font-size:14.5px;font-weight:600;display:block;line-height:1.25}.hl-row span.m{font-size:13px;color:var(--mute)}
+.hl-row .fav{font-size:13px;font-weight:600;padding:4px 8px;border-radius:4px;border:1px solid var(--line);min-height:32px}
+.hl-row .fav[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.studio[data-src=lib] #to-story{display:none}
+/* ---------- Phase 3: steps and storytelling panel ---------- */
+.ftabs{display:flex;width:100%;margin:0 0 14px}
+.ftabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.stepno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12.5px;font-weight:700}
+.ftabs .dot{width:8px;height:8px;border-radius:50%;background:var(--err)}
+.next-step{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:16px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.next-step b{display:block;font-size:16px}.next-step span{font-size:14px;color:var(--mute);line-height:1.4;display:block}
+@media(max-width:480px){.next-step{flex-direction:column;align-items:stretch}}
+.lede-s{margin:0 0 16px;color:var(--mute);font-size:15px;line-height:1.45}
+.st-tone{padding:0 0 18px}
+.st-tone .lab{font-size:15px;font-weight:600;margin-bottom:8px}
+.tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tones button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:9px 8px;text-align:left;min-height:62px}
+.tones button b{display:block;font-size:15px;font-weight:600}
+.tones button span{display:block;font-size:12px;color:var(--mute);line-height:1.25;margin-top:2px}
+.tones button[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:560px){.tones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.story .sec:first-of-type{border-top:1px solid var(--line)}
+.cards{display:grid;gap:8px}
+.ins{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;text-align:left;width:100%}
+.ins:hover{border-color:var(--mute)}
+.ins[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ins .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);margin-top:3px;display:grid;place-items:center}
+.ins[aria-checked=true] .rd{border-color:var(--ink)}
+.ins[aria-checked=true] .rd::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.ins .bx{min-width:0}
+.ins .hd{font-size:16.5px;font-weight:600;line-height:1.3;display:block}
+.ins .hd mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.ins .sp{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:3px;background:var(--panel);color:var(--mute);line-height:1.4}
+.chip.k{background:var(--ink);color:var(--bg)}
+.chip.w{background:light-dark(#FCEFD9,#3A2E17);color:light-dark(#7A4B00,#F2C46D)}
+.chip.u{background:light-dark(#E4EEF9,#1D2A3A);color:light-dark(#1F4E8A,#9CC3F5)}
+.evid{font-size:13.5px;line-height:1.4;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evid b{font-weight:600}
+.why{font-size:13px;color:var(--mute);margin-top:4px}
+.why summary{cursor:pointer;display:inline;text-decoration:underline;text-underline-offset:2px}
+.why p{margin:4px 0 0}
+.acts-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ins-acts{padding:8px 0 4px 32px}
+.opts{display:grid;gap:6px;margin-top:12px}
+.opt-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px;text-align:left;width:100%}
+.opt-row[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt-row .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);flex:none;display:grid;place-items:center}
+.opt-row[aria-checked=true] .rd::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.opt-row small{color:var(--mute);font-size:13px;margin-left:auto;text-align:right}
+.alert{border-radius:8px;padding:12px 14px;font-size:14.5px;line-height:1.45;background:light-dark(#FBEAE8,#3A1F1D);margin-bottom:10px}
+.alert b{display:block}
+.alert.soft{background:var(--panel)}
+.alert .acts-row{margin-top:8px}
+.editbox,.mine{border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:12px;background:var(--panel);margin-top:10px}
+.showrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 0 6px}
+.showrow .lab{font-size:15px;font-weight:600}
+.showrow .seg button{min-height:36px;padding:6px 12px;font-size:14px}
+.showrow p{flex-basis:100%;margin:0;font-size:13.5px;color:var(--mute)}
+.aw{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.aw input[type=checkbox]{width:18px;height:18px;margin:3px 0 0;accent-color:var(--ink)}
+.aw b{font-size:15.5px;font-weight:600}.aw .sp{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
+.aw .x{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.aw.off{opacity:.55}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 6px;letter-spacing:.02em}
+.row-say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#story-extras{border:0;margin:0;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---------- Phase 4.0: destinations and the reading library (app chrome only, never exported) ---------- */
+.dest{display:flex;gap:4px;align-self:stretch;align-items:stretch;margin:0 auto 0 18px}
+.dest button{position:relative;padding:0 14px;min-height:44px;font-size:15.5px;font-weight:600;color:var(--mute)}
+.dest button[aria-current=page]{color:var(--ink)}
+.dest button[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:-15px;height:2px;background:var(--ink)}
+.dest button:hover{color:var(--ink)}
+@media(max-width:620px){.dest{order:3;width:100%;border-top:1px solid var(--line);padding-top:2px}.dest button{flex:1}.dest button[aria-current=page]::after{bottom:-14px}}
+.lib{padding:30px 20px 60px}
+.lib-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.lib-head h1{font:400 clamp(40px,5vw,56px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+.lib-head p{margin:0;color:var(--mute);max-width:58ch;font-size:16px}
+.lib-head .acts-row{gap:10px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 34px;margin:0 0 24px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.counts div{display:flex;align-items:baseline;gap:8px}
+.counts dt{order:2;font-size:14px;color:var(--mute)}
+.counts dd{margin:0;font:400 34px/1 'Instrument Serif',Georgia,serif;font-variant-numeric:lining-nums}
+.ltools{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center}
+.ltools .seg button{min-height:38px}
+.ltools select{width:auto}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:600;font-size:15px}
+.fbtn[aria-expanded=true]{border-color:var(--ink)}
+.fbtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:12px;padding:0 6px}
+.lfilt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:12px 0 2px}
+.lfilt label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:900px){.lfilt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.ltools{grid-template-columns:auto minmax(0,1fr) auto}.ltools #lib-q{grid-column:1/-1}.ltools .seg button{padding:8px 10px}.lfilt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lres{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:16px 0 18px;min-height:36px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 24px}
+@media(max-width:520px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
+.bk{display:grid;align-content:start;gap:3px;text-align:left;border-radius:4px}
+.bk .cv{margin-bottom:10px;transition:transform .25s,box-shadow .25s}
+.bk:hover .cv{transform:translateY(-3px);box-shadow:0 2px 2px rgba(0,0,0,.08),0 16px 32px rgba(40,25,10,.22)}
+.bk .t{font:400 20px/1.15 'Instrument Serif',Georgia,serif}
+.bk .a{font-size:14px;color:var(--mute);line-height:1.3}
+.bk .mt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:5px;font-size:13px}
+.cv{position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px rgba(40,25,10,.16);background:var(--panel);container-type:inline-size}
+.cv img{display:block;width:100%;height:100%;object-fit:cover}
+.cv::after{content:"";position:absolute;inset:0 auto 0 0;width:5%;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(255,255,255,.08) 60%,transparent);pointer-events:none}
+.fb{position:absolute;inset:0;display:flex;flex-direction:column;padding:11cqw 10cqw;background:var(--fbg);color:var(--fin)}
+.fb b{font:400 13.5cqw/1.02 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.fb span{font:600 6.2cqw/1.25 'Hanken Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.fb i{display:block;width:22cqw;height:max(1px,.8cqw);background:currentColor;opacity:.6;margin:7cqw 0}
+.fb.v0 b{order:1}.fb.v0 i{order:2}.fb.v0 span{order:3}
+.fb.v1{justify-content:flex-end}.fb.v1 span{order:-1;margin-bottom:auto}
+.fb.v2{outline:max(1px,.7cqw) solid color-mix(in srgb,var(--fin) 45%,transparent);outline-offset:-6cqw;justify-content:center;text-align:center;align-items:center}.fb.v2 i{width:10cqw}
+.fb.v1 i{order:-1;margin-top:0}
+.stt{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-weight:600}
+.stt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sc,var(--mute))}
+.stt.completed{--sc:light-dark(#2F6B3A,#8FD19E)}.stt.reading{--sc:light-dark(#2C5AA0,#8DB4F0)}.stt.dnf{--sc:light-dark(#A8432F,#F0937D)}.stt.paused{--sc:light-dark(#A87314,#E9B65A)}.stt.want{--sc:transparent;box-shadow:none}.stt.want::before{border:1.5px solid var(--mute)}
+.stars{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stars s{text-decoration:none;letter-spacing:1px;font-size:13px;background:linear-gradient(90deg,var(--ink) var(--p),color-mix(in srgb,var(--mute) 35%,transparent) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagx{font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:3px;background:var(--panel);color:var(--mute)}
+.ltable{width:100%;border-collapse:collapse;font-size:14.5px}
+.ltable th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ltable td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ltable tbody tr{cursor:pointer}
+.ltable tbody tr:hover{background:var(--panel)}
+.ltable .th .cv{width:34px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ltable .ti b{font-weight:600;display:block;line-height:1.3}
+.ltable .ti small{color:var(--mute);font-size:12.5px}
+.ltable .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltable .rx{white-space:nowrap;text-align:right}
+.ltable .rx button{min-height:36px;padding:0 8px;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.ltable .rx button:hover{color:var(--ink)}
+.unk{color:var(--mute)}
+@media(max-width:760px){.ltable{font-size:14px}.ltable thead{display:none}.ltable tr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .ltable td{border:0;padding:0}.ltable td.th{grid-row:1/span 8}.ltable td[data-l]:not(.ti):not(.th):not(.rx){display:flex;gap:8px;font-size:13.5px}.ltable td[data-l]:not(.ti):not(.th):not(.rx)::before{content:attr(data-l);color:var(--mute);min-width:6.5em}.ltable td:empty,.ltable td[data-l]:empty{display:none!important}.ltable .rx{text-align:left;grid-column:2}.ltable .rx button{padding:0 14px 0 0}}
+.lempty{border:1.5px dashed var(--line);border-radius:8px;padding:44px 24px;text-align:center;display:grid;justify-items:center;gap:10px}
+.lempty b{font:400 30px/1.1 'Instrument Serif',Georgia,serif}
+.lempty p{margin:0;color:var(--mute);max-width:52ch}
+.lfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.lfoot .status{flex:1 1 280px}
+/* book panel */
+dialog.panel{max-width:none;width:min(560px,100vw);height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:0;display:none}
+dialog.panel[open]{display:flex}
+dialog.panel form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100%}
+.pnl-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.pnl-h p{margin:0 0 2px;font-size:13px;color:var(--mute);font-weight:600}
+.pnl-h h2{margin:0;font:400 30px/1.1 'Instrument Serif',Georgia,serif}
+.pnl-h .x,.xb{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);font-size:17px;flex:none}
+.pnl-b{overflow-y:auto;padding:18px 22px 26px;display:grid;gap:16px;align-content:start}
+.pnl-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 22px;border-top:1px solid var(--line);background:var(--card)}
+.pnl-f .sp{flex:1}
+.pnl-f .del{color:var(--err);font-weight:600;font-size:14px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.hist{display:grid;gap:6px}
+.hist button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px}
+.hist button[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.hist button small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.datef{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.9fr);gap:8px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;min-height:40px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ink);margin:0;flex:none}
+.cvedit{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.cvedit .acts-row{margin-top:6px}
+.grp-t{font-size:13px;font-weight:700;color:var(--mute);margin:6px 0 -4px}
+.dup-opts{display:grid;gap:8px;margin-top:8px}
+.dup-opts button{display:grid;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:600;font-size:15px}
+.dup-opts button:hover{border-color:var(--ink)}
+.dup-opts span{font-weight:400;font-size:13.5px;color:var(--mute)}
+.dup-list{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+@media(max-width:560px){dialog.panel{width:100vw}.datef{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr)}}
+
+/* ---------- Phase 4.1: import, search-first add, find missing details ---------- */
+dialog.wide{max-width:min(94vw,760px);width:760px}
+dialog.wide .dbody{max-height:88dvh;overflow:auto}
+dialog .wh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+dialog .wh .x{min-height:40px;min-width:40px;font-size:18px;color:var(--mute)}
+dialog .grp-t{margin-top:14px}
+.pill{margin-left:auto;min-height:32px;padding:0 12px;border-radius:16px;background:var(--panel);font-size:13px;font-weight:600}
+.lres{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.drop{display:grid;justify-items:center;gap:4px;border:1.5px dashed var(--line);border-radius:10px;padding:30px 16px;text-align:center;cursor:pointer;margin:6px 0 14px}
+.drop:hover,.drop:focus-within{border-color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop b{font-size:17px}.drop span{color:var(--mute);font-size:14px}
+.howto{display:grid;gap:10px;margin-bottom:10px}
+.howto div{display:grid;gap:2px;font-size:14.5px}.howto span{color:var(--mute)}
+.isum{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 18px;margin:14px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.isum div{display:grid}.isum dt{font-size:13px;color:var(--mute);order:2}.isum dd{margin:0;font:400 28px/1.1 'Instrument Serif',Georgia,serif}
+.detected{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--ink)}
+.detected .inl{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.detected select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.chks{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0}
+.chks .chk{min-height:40px}
+.chks.yrs{margin-top:0}
+.shmap{display:grid;gap:8px;margin-top:10px}
+.shmap label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;align-items:center;font-size:14.5px}
+.mapt{display:grid;gap:8px;margin:10px 0 14px}
+.mapr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mapr span{display:grid}.mapr small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapo{gap:12px}
+.pmr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.pmr small,.rv small,.ihl small{display:block;color:var(--mute);font-size:13px}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.probs li b{margin-right:6px}
+.ihl li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prog{height:8px;border-radius:4px;background:var(--panel);overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.radios.col{display:grid;gap:6px}
+.radios.col select{width:auto;min-height:36px;padding:4px 8px;margin:0 4px}
+.enr-list{max-height:320px;overflow:auto}
+.enr-list small{display:block;color:var(--mute);font-size:12.5px}
+.rvq,.gsq{display:grid;gap:10px;margin:8px 0}
+.rv{border:1px solid var(--line);border-radius:8px;padding:12px}
+.rv-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.rv-eds{display:grid;gap:6px;margin-top:10px}
+.gsr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.gsr>span{flex:1;min-width:12em}
+.sa-row{display:block;margin-top:8px}
+.bf-row{display:flex;gap:8px;margin-top:6px}
+.bf-msg{margin:6px 0;font-size:14.5px;color:var(--mute);min-height:1em}
+#bf-res{display:grid;gap:8px}
+.bfr{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);align-items:start;width:100%}
+.bfr:hover{border-color:var(--ink)}
+.bfr b{display:block;font-weight:600;line-height:1.3}
+.bfr span>span{display:block;font-size:14px;color:var(--mute)}
+.bfr small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.bth{display:block;width:46px;aspect-ratio:2/3;border-radius:2px;overflow:hidden;background:var(--panel)}
+.bth img,.th-fb{display:block;width:100%;height:100%;object-fit:cover}
+.th-fb.q{display:grid;place-items:center;font:400 24px/1 'Instrument Serif',Georgia,serif;color:var(--mute)}
+.bfr.unk-ed{border-style:dashed}
+.bf-bk{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px}.bf-bk span{color:var(--mute)}
+.bf-man{margin:14px 0 0}
+.bkc{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:4px}
+.bkc b{display:block;font:400 22px/1.15 'Instrument Serif',Georgia,serif}
+.bkc>div>span{display:block;color:var(--mute);font-size:14px}
+.bkc small{display:block;font-size:13.5px;color:var(--mute);margin-top:3px}
+.bkc small.sug{color:var(--ink)}
+.bkc small.src{font-size:12.5px;margin-top:8px}
+.bkc>div>.bkc-a{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.bk .t,.bk .a,.bkc b,.bfr b{overflow-wrap:anywhere}
+.cv .fb b,.cv .fb span{overflow-wrap:anywhere}
+.help.prov{font-size:13px}
+.help.prov .link{font-size:13px;min-height:28px}
+.look{justify-self:start}
+@media(max-width:600px){.mapr,.pmr,.shmap label{grid-template-columns:minmax(0,1fr)}.bf-row .btn{padding:0 12px}}
+</style>
+<style id="art-css">
+/* ---------- shared artwork frame (also embedded in every PNG export) ---------- */
+.frame{display:block;position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#ccc;cursor:zoom-in;border-radius:2px}
+.art,.art *{box-sizing:border-box;min-width:0}
+.art{position:absolute;left:0;top:0;width:1080px;height:1350px;transform:scale(var(--k,.25));transform-origin:0 0;overflow:hidden;text-align:left;line-height:1.2;-webkit-font-smoothing:antialiased}
+.art.anim{animation:artIn .45s cubic-bezier(.2,.7,.2,1)}
+.art.export{transform:none;animation:none}
+@keyframes artIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+.art .ab{position:absolute}
+.art .bg{position:absolute;inset:0}
+.art p{margin:0}
+.art [data-fit]{width:max-content}
+
+/* ---------- 01 THE REMIX : cultural campaign ---------- */
+.rx{--lime:#C8F53A;--pur:#2B0F5E;--pink:#FF3E8E;--tang:#FF7A1C;--blue:#2E4BFF;--ink:#140A24;--paper:#F6F3EA;font-family:'Familjen Grotesk',sans-serif;color:var(--paper)}
+.rx .a{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:.002em;white-space:nowrap}
+.rx .g{font-weight:700;letter-spacing:-.05em;line-height:.84;white-space:nowrap}
+.rx .lab{font-weight:700;font-size:30px;letter-spacing:-.01em}
+.rx .vinyl{border-radius:50%;background:radial-gradient(circle,var(--pur) 0 9%,var(--tang) 9.5% 22%,transparent 22.5%),repeating-radial-gradient(circle,var(--tang) 0 9px,#F06A10 9px 11px)}
+.rx .dia{display:inline-block;width:.32em;height:.32em;background:var(--pur);transform:rotate(45deg) translateY(-.18em);margin:0 .32em}
+
+/* ---------- 02 THE LITERARY EDIT : independent publication ---------- */
+.le{--iv:#F3EEE3;--ink:#1B1915;--bur:#6E1F2B;--ol:#5C5D2E;--st:#DDD4C5;--rose:#F1D3C6;background:var(--iv);color:var(--ink);font-family:'Instrument Sans',sans-serif}
+.le .s{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1}
+.le .k{font-family:'Instrument Serif',serif;font-style:italic;font-size:40px;color:var(--bur)}
+.le .rule{position:absolute;height:1px;background:currentColor;left:72px;right:72px}
+.le .sm{font-size:27px;letter-spacing:.005em}
+.le .row{display:flex;align-items:baseline;gap:18px;border-top:1px solid rgba(27,25,21,.4)}
+
+/* ---------- 03 THE LIBRARY CLUB : personal reading archive ---------- */
+.lc{--cr:#EFE5CF;--card:#F8F1DF;--fo:#2F4A3A;--ru:#A84722;--na:#24345A;--to:#6B4A2B;--dk:#3A3028;--man:#D9BE88;font-family:'Courier Prime',Courier,monospace;color:#231E19}
+.lc .paper{background-color:var(--cr);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.lc .h{font-family:'Caveat',cursive;font-weight:700;line-height:1.02}
+.lc .c{font-family:'Libre Caslon Text',Georgia,serif}
+.lc .card{background:var(--card);box-shadow:0 2px 0 rgba(0,0,0,.05),0 14px 30px rgba(40,25,10,.2)}
+.lc .stamp{border:5px solid var(--ru);color:var(--ru);font-weight:700;text-transform:uppercase;padding:10px 18px;mix-blend-mode:multiply;opacity:.9;letter-spacing:.06em;outline:2px solid var(--ru);outline-offset:4px}
+.lc .lead{display:flex;align-items:baseline;gap:10px}
+.lc .lead i{flex:1;border-bottom:3px dotted rgba(35,30,25,.5);transform:translateY(-6px)}
+
+/* ---------- 04 BY THE NUMBERS : modernist information design ---------- */
+.bn{--co:#1E44C8;--off:#F1EFEA;--ch:#1D1E21;--or:#FF5B1F;--gr:#8E8D88;--lg:#D7D4CC;font-family:Archivo,sans-serif;color:var(--ch)}
+.bn .n{font-weight:850;font-stretch:72%;line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.bn .m{font-family:'IBM Plex Mono',monospace;font-size:26px;letter-spacing:.005em;line-height:1.25}
+.bn .hr{position:absolute;left:72px;right:72px;height:2px;background:currentColor}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="mark"><i></i>Bookmarked.<small>Your reading life, recapped.</small><span class="beta" title="Bookmarked. is in public beta">Beta</span></div>
+  <nav class="dest" aria-label="Main"><button id="dest-lib">My Library</button><button id="dest-recap" aria-current="page">Create Recap</button></nav>
+  <div class="tools" id="tools" hidden>
+    <div class="seg" role="group" aria-label="Which recap">
+      <button id="m-lib" aria-pressed="false">From my library</button><button id="m-mine" aria-pressed="false">My own numbers</button><button id="m-demo" aria-pressed="false">Demo</button>
+    </div>
+  </div>
+</header>
+</div>
+
+<!-- start screen -->
+<section class="wrap" id="start" hidden>
+  <div class="start">
+    <div>
+      <h1>Turn your reading into a carousel worth posting.</h1>
+      <p class="lede">Add a month or a year of reading, pick one of four art directions, and download each slide as a 1080 × 1350 image for Instagram, Threads or anywhere else.</p>
+      <div class="choices">
+        <button class="choice pri" id="go-lib"><b>Use my library</b><span>Pick a month, quarter, year or any dates. Bookmarked. works out every number and finds the story.</span><em>&#8594;</em></button>
+        <button class="choice" id="go-import"><b>Import reading history</b><span>Bring in a Goodreads or StoryGraph export (or any CSV), then go straight to your recap.</span><em>&#8594;</em></button>
+        <button class="choice" id="go-mine"><b>Enter my own statistics</b><span>Type your totals into a short form. Only the books completed are required.</span><em>&#8594;</em></button>
+        <button class="choice ghost" id="go-demo"><b>Explore the demo</b><span>See Alex Morgan’s 2026, a fictional reader, in all four styles.</span><em>&#8594;</em></button>
+      </div>
+      <p class="status" id="start-note" style="margin-top:14px"></p>
+    </div>
+    <div class="covers" id="covers" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- studio -->
+<div class="wrap" id="studio-wrap" hidden>
+<div class="mtabs"><div class="seg" role="group" aria-label="Show"><button id="t-edit" aria-pressed="true">Edit</button><button id="t-preview" aria-pressed="false">Carousel</button></div></div>
+<div class="studio" id="studio" data-tab="edit">
+
+<section class="pane-form" aria-label="Reading information">
+  <div class="seg ftabs" role="group" aria-label="Step"><button id="ft-data" aria-pressed="true"><span class="stepno">1</span><span id="ft-data-l">Your reading</span></button><button id="ft-story" aria-pressed="false"><span class="stepno">2</span>Your story<span class="dot" id="ft-dot" hidden></span></button></div>
+  <div class="banner" id="demo-banner" hidden><b>You’re viewing the demo.</b>Alex Morgan is a fictional reader. These figures are read-only and never mix into your own recap.<br><button class="btn pri sm" id="demo-to-mine">Create my recap instead</button></div>
+  <div class="banner warn" id="err-banner" hidden></div>
+  <div id="pg-data">
+  <form id="form" novalidate autocomplete="off">
+  <fieldset id="fs">
+
+  <details class="sec" open id="sec-a">
+    <summary><span class="no">A</span><h2>Your recap</h2><span class="sum" id="sum-a"></span></summary>
+    <div class="body">
+      <fieldset class="fld"><legend>Recap period</legend>
+        <div class="radios" style="margin-top:6px"><label><input type="radio" name="kind" value="year" id="f-kind-year">Annual</label><label><input type="radio" name="kind" value="month" id="f-kind-month">Monthly</label></div>
+      </fieldset>
+      <div class="row3">
+        <div class="fld" id="w-month"><label for="f-month">Month</label><select id="f-month"></select></div>
+        <div class="fld"><label for="f-year">Year</label><input type="text" id="f-year" inputmode="numeric" maxlength="4" aria-describedby="e-year"><p class="err" id="e-year"></p></div>
+      </div>
+      <div class="fld"><label for="f-name">Your name<span class="opt">Optional</span></label><input type="text" id="f-name" maxlength="60" aria-describedby="e-name h-name"><p class="help" id="h-name">Shown on the cover. Leave blank and the slides are designed without it.</p><p class="err" id="e-name"></p></div>
+      <div class="fld"><label for="f-handle">Social handle<span class="opt">Optional</span></label><input type="text" id="f-handle" maxlength="31" placeholder="@" aria-describedby="e-handle"><p class="err" id="e-handle"></p></div>
+    </div>
+  </details>
+
+  <details class="sec" open id="sec-b">
+    <summary><span class="no">B</span><h2>Reading activity</h2><span class="sum" id="sum-b"></span></summary>
+    <div class="body">
+      <div class="row2">
+        <div class="fld"><label for="f-books">Books completed<span class="req">Required</span></label><input type="text" id="f-books" inputmode="numeric" aria-describedby="e-books" aria-required="true"><p class="err" id="e-books"></p></div>
+        <div class="fld"><label for="f-goal">Reading goal<span class="opt">Optional</span></label><input type="text" id="f-goal" inputmode="numeric" aria-describedby="e-goal h-goal"><p class="help" id="h-goal">Books, for this <span class="pw">year</span>.</p><p class="err" id="e-goal"></p></div>
+      </div>
+      <div class="fld"><label for="f-pages">Pages read<span class="opt">Optional</span></label><input type="text" id="f-pages" inputmode="numeric" aria-describedby="h-pages e-pages"><p class="help" id="h-pages">Physical and digital pages combined.</p><p class="err" id="e-pages"></p></div>
+      <div class="fld"><span class="lab" id="l-aud">Audiobook content duration<span class="opt">Optional</span></span>
+        <div class="dur" role="group" aria-labelledby="l-aud"><input type="text" id="f-audH" inputmode="numeric" aria-label="Audiobook content, hours" aria-describedby="e-aud"><span>hours</span><input type="text" id="f-audM" inputmode="numeric" aria-label="Audiobook content, minutes" aria-describedby="e-aud"><span>minutes</span></div>
+        <p class="help">The total running time of the audiobooks you finished.</p><p class="err" id="e-aud"></p></div>
+      <div class="fld"><span class="lab" id="l-lis">Actual listening time<span class="opt">Optional</span></span>
+        <div class="dur" role="group" aria-labelledby="l-lis"><input type="text" id="f-lisH" inputmode="numeric" aria-label="Listening time, hours" aria-describedby="e-lis"><span>hours</span><input type="text" id="f-lisM" inputmode="numeric" aria-label="Listening time, minutes" aria-describedby="e-lis"><span>minutes</span></div>
+        <p class="help">The time you actually spent listening. At 1.5× speed, a 12-hour book takes 8 hours, so the two figures can differ.</p><p class="err" id="e-lis"></p></div>
+      <details class="sub" id="sub-fmt">
+        <summary>Format breakdown<span id="sum-fmt">Optional</span></summary>
+        <div class="inner">
+          <p class="help">How many of your completed books were in each format. Leave a box blank if you’re not sure; the artwork will treat the breakdown as partial.</p>
+          <div class="fmt">
+            <div class="fld"><label for="f-fPhysical">Physical books</label><input type="text" id="f-fPhysical" inputmode="numeric" aria-describedby="e-fPhysical"><p class="err" id="e-fPhysical"></p></div>
+            <div class="fld"><label for="f-fEbook">Ebooks</label><input type="text" id="f-fEbook" inputmode="numeric" aria-describedby="e-fEbook"><p class="err" id="e-fEbook"></p></div>
+            <div class="fld"><label for="f-fAudio">Audiobooks</label><input type="text" id="f-fAudio" inputmode="numeric" aria-describedby="e-fAudio"><p class="err" id="e-fAudio"></p></div>
+            <div class="fld"><label for="f-fMixed">Mixed format</label><input type="text" id="f-fMixed" inputmode="numeric" aria-describedby="e-fMixed"><p class="err" id="e-fMixed"></p></div>
+          </div>
+          <p class="err" id="e-formats" role="status"></p><p class="note" id="n-formats"></p>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details class="sec" id="sec-c">
+    <summary><span class="no">C</span><h2>Reading preferences</h2><span class="sum" id="sum-c">Optional · genres, favorite author, ratings</span></summary>
+    <div class="body">
+      <fieldset class="fld"><legend>Genres<span class="opt">Optional</span></legend>
+        <div class="radios" style="margin-top:6px"><label><input type="radio" name="genreMode" value="rows" id="f-gm-rows">Genre breakdown</label><label><input type="radio" name="genreMode" value="top" id="f-gm-top">Just my top genre</label></div>
+      </fieldset>
+      <div id="w-rows" class="grid" style="display:grid;gap:8px">
+        <p class="help">Count each book once, under its main genre. You don’t need to categorize every book.</p>
+        <div class="ghead" aria-hidden="true"><span>Genre</span><span>Books</span><span></span></div>
+        <div class="grows" id="grows"></div>
+        <div><button type="button" class="btn sm" id="add-genre">+ Add a genre</button></div>
+        <p class="err" id="e-genres" role="status"></p><p class="note" id="n-genres"></p>
+      </div>
+      <div id="w-top" class="row3">
+        <div class="fld"><label for="f-topGenre">Top genre</label><input type="text" id="f-topGenre" list="genre-list" maxlength="40" aria-describedby="e-topGenre"><p class="err" id="e-topGenre"></p></div>
+        <div class="fld"><label for="f-topCount">Books<span class="opt">If known</span></label><input type="text" id="f-topCount" inputmode="numeric" aria-describedby="e-topCount"><p class="err" id="e-topCount"></p></div>
+      </div>
+      <datalist id="genre-list"></datalist>
+      <div class="row3">
+        <div class="fld"><label for="f-author">Most-read author<span class="opt">Optional</span></label><input type="text" id="f-author" maxlength="60" aria-describedby="e-author"><p class="err" id="e-author"></p></div>
+        <div class="fld"><label for="f-authorCount">Their books</label><input type="text" id="f-authorCount" inputmode="numeric" aria-describedby="e-authorCount"><p class="err" id="e-authorCount"></p></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="f-rating">Average rating<span class="opt">Out of 5</span></label><input type="text" id="f-rating" inputmode="decimal" aria-describedby="e-rating"><p class="err" id="e-rating"></p></div>
+        <div class="fld"><label for="f-five">Five-star reads<span class="opt">Optional</span></label><input type="text" id="f-five" inputmode="numeric" aria-describedby="e-five"><p class="err" id="e-five"></p></div>
+      </div>
+      <div class="fld"><label for="f-fav">Favorite book<span class="opt">Optional</span></label><input type="text" id="f-fav" maxlength="90" aria-describedby="e-fav"><p class="err" id="e-fav"></p></div>
+    </div>
+  </details>
+
+
+  </fieldset>
+  </form>
+
+  <section class="calc" aria-labelledby="calc-h">
+    <h2 id="calc-h">Your numbers, calculated</h2>
+    <p>Worked out from what you entered. Nothing here is estimated.</p>
+    <div id="calc"></div>
+  </section>
+  <div class="next-step" id="to-story"><div><b>Next: find your story.</b><span>Bookmarked. reads these numbers and suggests what’s interesting about them.</span></div><button type="button" class="btn pri" id="go-story">Your story &#8594;</button></div>
+  </div>
+
+  <!-- Phase 4.2: recap from the reading library -->
+  <div id="pg-lib" hidden>
+    <div class="banner lr-src" id="lr-src"></div>
+    <section class="lr-card" aria-labelledby="lr-per-h">
+      <div class="lr-h"><h2 id="lr-per-h">Reading period</h2><span class="status" id="lr-per-sum"></span></div>
+      <div class="seg lr-kinds" id="lr-kinds" role="group" aria-label="Kind of recap">
+        <button type="button" data-k="month">Month</button><button type="button" data-k="quarter">Quarter</button><button type="button" data-k="year">Year</button><button type="button" data-k="custom">Dates</button><button type="button" data-k="all">All time</button>
+      </div>
+      <div class="lr-persel">
+        <div class="fld" id="lr-w-m"><label for="lr-m">Month</label><select id="lr-m"></select></div>
+        <div class="fld" id="lr-w-q"><label for="lr-q">Quarter</label><select id="lr-q"><option value="1">Q1 · Jan–Mar</option><option value="2">Q2 · Apr–Jun</option><option value="3">Q3 · Jul–Sep</option><option value="4">Q4 · Oct–Dec</option></select></div>
+        <div class="fld" id="lr-w-y"><label for="lr-y">Year</label><select id="lr-y"></select></div>
+        <div class="fld" id="lr-w-from"><label for="lr-from">From</label><input type="date" id="lr-from"></div>
+        <div class="fld" id="lr-w-to"><label for="lr-to">To</label><input type="date" id="lr-to"></div>
+      </div>
+      <p class="help" id="lr-per-help"></p><p class="err" id="lr-per-err"></p>
+    </section>
+    <div id="lr-snap"></div>
+    <div id="lr-body">
+      <section class="lr-card" aria-labelledby="lr-cov-h">
+        <div class="lr-h"><h2 id="lr-cov-h">What your library knows</h2><span class="status">Nothing here is required</span></div>
+        <div id="lr-cov"></div>
+      </section>
+      <section class="calc" aria-labelledby="lr-stats-h">
+        <h2 id="lr-stats-h">Your numbers, from your library</h2>
+        <p id="lr-stats-p">Calculated from your reading records. Adjusting a number here changes this recap only, never your library.</p>
+        <div id="lr-stats"></div>
+      </section>
+      <details class="sec" id="lr-recs">
+        <summary><span class="no">A</span><h2>The books in this recap</h2><span class="sum" id="lr-recs-sum"></span></summary>
+        <div class="body" id="lr-recs-b"></div>
+      </details>
+      <details class="sec" id="lr-more">
+        <summary><span class="no">B</span><h2>Name, goal and options</h2><span class="sum" id="lr-more-sum">Optional</span></summary>
+        <div class="body">
+          <div class="row2">
+            <div class="fld"><label for="lr-name">Your name<span class="opt">Optional</span></label><input type="text" id="lr-name" maxlength="60"></div>
+            <div class="fld"><label for="lr-handle">Social handle<span class="opt">Optional</span></label><input type="text" id="lr-handle" maxlength="31" placeholder="@"><p class="err" id="lr-handle-err"></p></div>
+          </div>
+          <div class="fld" id="lr-goal-w"><label for="lr-goal">Reading goal for this period<span class="opt">Optional</span></label><input type="text" id="lr-goal" inputmode="numeric" maxlength="5" aria-describedby="lr-goal-h lr-goal-err"><p class="help" id="lr-goal-h">Books. Only a goal you set is used; Bookmarked. never invents or divides one.</p><p class="err" id="lr-goal-err"></p><div id="lr-goal-sug"></div></div>
+          <label class="chk" id="lr-est-w"><input type="checkbox" id="lr-est"><span>Include estimated page counts<small id="lr-est-h">Only typical lengths you accepted in My Library. The page total is then labelled an estimate.</small></span></label>
+        </div>
+      </details>
+      <div class="next-step"><div><b>Next: find your story.</b><span>Bookmarked. has already picked the most interesting relationships in these books.</span></div><button type="button" class="btn pri" id="lr-go-story">Your story &#8594;</button></div>
+    </div>
+    <div class="lr-tools">
+      <span class="status" id="lr-save" aria-live="polite"></span><span style="flex:1"></span>
+      <button type="button" class="link" id="lr-to-lib">Open My Library</button>
+      <button type="button" class="link" id="lr-reset">Start over</button>
+    </div>
+  </div>
+
+  <div id="pg-story" class="story" hidden>
+    <p class="lede-s">Bookmarked. reads your numbers and suggests the story. Choose a tone and what to say. Your slides update as you go, and nothing leaves this device.</p>
+    <div class="st-tone"><div class="lab">Commentary tone</div><div class="tones" id="tones" role="radiogroup" aria-label="Commentary tone"></div><p class="help">Changes the wording, never the numbers or the design.</p></div>
+
+    <div id="lib-story" hidden>
+      <details class="sec" open id="sx-slides">
+        <summary><span class="no">00</span><h2>Your carousel</h2><span class="sum" id="sum-slides"></span></summary>
+        <div class="body"><div id="slides-dyn"></div></div>
+      </details>
+      <details class="sec" id="sx-hl">
+        <summary><span class="no">0A</span><h2>Highlights</h2><span class="sum" id="sum-hl"></span></summary>
+        <div class="body"><div id="hl-dyn"></div></div>
+      </details>
+    </div>
+    <details class="sec" open id="sx-twist">
+      <summary><span class="no">01</span><h2>Plot Twist</h2><span class="sum" id="sum-twist"></span></summary>
+      <div class="body">
+        <div id="twist-dyn"></div>
+        <div class="editbox" id="edit-box" hidden>
+          <div class="fld"><label for="ed-h">Headline</label><textarea id="ed-h" maxlength="160" rows="2"></textarea></div>
+          <div class="fld"><label for="ed-s">Supporting line<span class="opt">Optional</span></label><textarea id="ed-s" maxlength="180" rows="2"></textarea></div>
+          <div class="fld"><label for="ed-em">Word to emphasize<span class="opt">Optional</span></label><input type="text" id="ed-em" maxlength="40"><p class="help">Must appear in the headline. Each style gives it a starring role.</p></div>
+          <div class="acts-row"><button type="button" class="btn sm pri" id="ed-done">Done</button><button type="button" class="btn sm" id="ed-restore">Restore generated wording</button></div>
+          <p class="help">Your edit is kept when you switch styles or tones. The evidence on the slide always comes from your current numbers.</p>
+        </div>
+        <fieldset id="fs-mine" class="mine" hidden>
+          <div class="fld"><label for="f-twist">Your realization</label><textarea id="f-twist" maxlength="160" rows="2" aria-describedby="h-twist e-twist"></textarea>
+            <p class="help" id="h-twist">A funny or honest observation only you could make. It isn’t checked against your numbers, so it’s labelled as yours.</p><p class="err" id="e-twist"></p><p class="count" id="c-twist"></p></div>
+          <div class="fld"><span class="lab">Need a starting point? Tap an example, then make it yours.</span><div class="examples" id="examples"></div></div>
+          <div class="fld"><label for="f-twistSupport">Supporting line<span class="opt">Optional</span></label><textarea id="f-twistSupport" maxlength="140" rows="2" aria-describedby="e-twistSupport"></textarea><p class="err" id="e-twistSupport"></p></div>
+          <div class="fld"><label for="f-twistEmph">Word to emphasize<span class="opt">Optional</span></label><input type="text" id="f-twistEmph" maxlength="40" aria-describedby="h-emph e-twistEmph"><p class="help" id="h-emph">A word or short phrase from your realization.</p><p class="err" id="e-twistEmph"></p></div>
+          <div class="fld"><label for="f-twistCite">Back it up with a statistic<span class="opt">Optional</span></label><select id="f-twistCite"></select><p class="help">Adds a verified figure to the slide (a case-file number, an evidence bar) without touching your words.</p></div>
+        </fieldset>
+      </div>
+    </details>
+
+    <details class="sec" id="sx-awards">
+      <summary><span class="no">02</span><h2>Reading awards</h2><span class="sum" id="sum-awards"></span></summary>
+      <div class="body">
+        <div id="awards-dyn"></div>
+        <details class="sub" id="aw-add">
+          <summary>Give an award of your own<span>Book of the Year, The Sleep Thief…</span></summary>
+          <div class="inner">
+            <div class="fld"><label for="aw-preset">Award</label><select id="aw-preset"></select></div>
+            <div class="fld" id="aw-custom-w" hidden><label for="aw-custom">Award name</label><input type="text" id="aw-custom" maxlength="48"></div>
+            <div class="fld"><label for="aw-winner">Winner</label><input type="text" id="aw-winner" maxlength="80" placeholder="A book, an author or a moment"></div>
+            <div class="fld"><label for="aw-note">Why it won<span class="opt">Optional</span></label><input type="text" id="aw-note" maxlength="120"></div>
+            <p class="err" id="aw-err"></p>
+            <div><button type="button" class="btn sm pri" id="aw-addbtn">Add award</button></div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="sec" id="sx-persona">
+      <summary><span class="no">03</span><h2>Reading personality</h2><span class="sum" id="sum-persona"></span></summary>
+      <div class="body">
+        <div id="persona-dyn"></div>
+        <div class="fld" id="say-w" hidden><label for="p-say">The line on your slide</label><div class="row-say"><input type="text" id="p-say" maxlength="120"><button type="button" class="btn sm" id="p-sayreset">Restore</button></div><p class="help" id="say-help"></p></div>
+      </div>
+    </details>
+
+    <details class="sec" id="sx-extra">
+      <summary><span class="no">04</span><h2>Sharpen the story</h2><span class="sum" id="sum-extra">Optional · unlocks more insights</span></summary>
+      <fieldset class="body" id="story-extras">
+        <p class="help">Each detail is optional and only used for the insights it supports.</p>
+        <div class="row2">
+          <div class="fld"><label for="f-rated">Books you rated</label><input type="text" id="f-rated" inputmode="numeric" aria-describedby="h-rated e-rated"><p class="help" id="h-rated">Makes five-star shares exact.</p><p class="err" id="e-rated"></p></div>
+          <div class="fld"><label for="f-rereads">Rereads</label><input type="text" id="f-rereads" inputmode="numeric" aria-describedby="e-rereads"><p class="err" id="e-rereads"></p></div>
+        </div>
+        <div class="fld"><label for="f-favAuthor">Favorite author<span class="opt">Not necessarily your most-read</span></label><input type="text" id="f-favAuthor" maxlength="60"></div>
+        <div class="row3">
+          <div class="fld"><label for="f-longTitle">Longest book</label><input type="text" id="f-longTitle" maxlength="90" aria-describedby="e-longTitle"><p class="err" id="e-longTitle"></p></div>
+          <div class="fld"><label for="f-longPages">Its pages</label><input type="text" id="f-longPages" inputmode="numeric" aria-describedby="e-longPages n-longPages"><p class="err" id="e-longPages"></p><p class="note" id="n-longPages"></p></div>
+        </div>
+      </fieldset>
+    </details>
+  </div>
+
+  <div id="draft-tools" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px">
+    <span class="status" id="save-status" aria-live="polite"></span>
+    <span style="flex:1"></span>
+    <button type="button" class="link" id="backup">Back up draft</button>
+    <button type="button" class="link" id="restore">Restore</button>
+    <button type="button" class="link" id="reset">Start over</button>
+    <input type="file" id="restore-file" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">
+  </div>
+</section>
+
+<section class="pane-preview" aria-label="Carousel preview">
+  <nav class="styles" id="styles" aria-label="Visual identity"></nav>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="View">
+      <button id="v-slide" aria-pressed="true">Slide</button><button id="v-grid" aria-pressed="false">Carousel</button><button id="v-compare" aria-pressed="false">Compare</button>
+    </div>
+    <button class="btn pri" id="dl" aria-describedby="pname">Download PNG</button>
+  </div>
+  <div class="pos" aria-live="polite" style="padding:0 0 6px"><b id="pname"></b><em id="pnum"></em></div>
+  <section id="view-slide">
+    <div class="stage"><button class="nav" id="prev" aria-label="Previous slide">&#8592;</button><div class="track" id="track"></div><button class="nav" id="next" aria-label="Next slide">&#8594;</button></div>
+    <div class="dots" id="dots"></div>
+  </section>
+  <section id="view-grid" hidden><div class="grid6" id="grid"></div></section>
+  <section id="view-compare" hidden><div class="grid4" id="compare"></div></section>
+  <p class="hint" id="hint"></p>
+</section>
+
+</div>
+</div>
+
+<!-- Phase 4.0: My Library (independent module; never feeds the artwork in this phase) -->
+<section class="wrap lib" id="lib" hidden aria-labelledby="lib-h">
+  <div class="lib-head">
+    <div>
+      <h1 id="lib-h">My Library</h1>
+      <p id="lib-lede">The books behind your recaps. Add what you’ve read, keep it tidy, and it stays ready for the recaps to come.</p>
+    </div>
+    <div class="acts-row">
+      <div class="seg" role="group" aria-label="Which shelf"><button id="ls-mine" aria-pressed="true">My books</button><button id="ls-demo" aria-pressed="false">Demo shelf</button></div>
+      <button class="btn" id="lib-imp">Import library</button>
+      <button class="btn" id="lib-enr" hidden>Find missing details</button>
+      <button class="btn pri" id="lib-add">+ Add book</button>
+    </div>
+  </div>
+  <div class="banner" id="lib-demo-note" hidden><b>You’re browsing the demo shelf.</b>Every book and author here is fictional, made up to show how the library works. It’s read-only and never mixes with your own books.</div>
+  <div class="banner warn" id="lib-store-note" hidden></div>
+  <dl class="counts" id="lib-counts"></dl>
+  <div id="lib-body">
+    <div class="ltools">
+      <input type="search" id="lib-q" placeholder="Search title, author or series" aria-label="Search title, author or series" autocomplete="off">
+      <button type="button" class="fbtn" id="lib-fbtn" aria-expanded="false" aria-controls="lib-filt">Filters <b id="lib-fcount" hidden></b></button>
+      <select id="lib-sort" aria-label="Sort by">
+        <option value="added">Recently added</option><option value="completed">Recently completed</option><option value="title">Title</option><option value="author">Author</option><option value="rating">Rating</option><option value="pages">Page count</option>
+      </select>
+      <div class="seg" role="group" aria-label="Layout"><button id="lv-shelf" aria-pressed="true">Shelf</button><button id="lv-list" aria-pressed="false">List</button></div>
+    </div>
+    <div class="lfilt" id="lib-filt" hidden>
+      <label>Status<select id="lf-status"></select></label>
+      <label>Format<select id="lf-format"></select></label>
+      <label>Genre<select id="lf-genre"></select></label>
+      <label>Rating<select id="lf-rating"></select></label>
+      <label>Year finished<select id="lf-year"></select></label>
+      <label>Month finished<select id="lf-month"></select></label>
+      <label>Missing details<select id="lf-miss"></select></label>
+    </div>
+    <div class="lres" aria-live="polite"><span id="lib-res"></span><button type="button" class="link" id="lib-clear" hidden>Clear filters</button><button type="button" class="pill" id="lib-enr-pill" hidden></button></div>
+    <div class="shelf" id="lib-shelf"></div>
+    <div id="lib-list" hidden><table class="ltable"><thead><tr><th><span class="sr">Cover</span></th><th>Title</th><th>Author</th><th>Genre</th><th>Status</th><th>Format</th><th>Pages / length</th><th>Finished</th><th>Rating</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="lib-rows"></tbody></table></div>
+  </div>
+  <div class="lempty" id="lib-empty" hidden></div>
+  <div class="lfoot">
+    <span class="status" id="lib-save" aria-live="polite"></span>
+    <button type="button" class="link" id="lib-backup">Back up library</button>
+    <button type="button" class="link" id="lib-restore">Restore backup</button>
+    <button type="button" class="link" id="lib-hist" hidden>Import history</button>
+    <input type="file" id="lib-file" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">
+  </div>
+</section>
+
+<footer class="wrap sitefoot" id="sitefoot">
+  <p><b>Your data stays in this browser.</b> Your library, drafts and recaps are saved only in this browser on this device. They aren’t uploaded anywhere and don’t sync to your other devices, and clearing this site’s data erases them. Use Back up library (or Back up draft) to keep a copy you can restore.</p>
+  <p>Bookmarked. Beta · Book details and covers from <a href="https://openlibrary.org" rel="noopener" target="_blank" style="color:inherit">Open Library</a></p>
+</footer>
+
+<dialog id="bk" class="panel" aria-labelledby="bk-h">
+<form id="bk-form" novalidate autocomplete="off">
+  <header class="pnl-h"><div><p id="bk-kick">New book</p><h2 id="bk-h">Add a book</h2></div><button type="button" class="x" id="bk-x" aria-label="Close">&#10005;</button></header>
+  <div class="pnl-b">
+    <div class="banner warn" id="bk-err" hidden></div>
+    <div class="banner" id="bk-netnote" hidden><b>Book search isn’t available right now.</b>This page can’t connect to Open Library, so add what you know. Only the title is needed; page counts and covers can be looked up later where search works.</div>
+    <div id="bk-find" hidden>
+      <label class="lab" for="bf-q">Find the book<span class="opt">Title, author, both, or ISBN</span></label>
+      <div class="bf-row"><input type="search" id="bf-q" placeholder="e.g. Project Hail Mary, or 9780593135204" autocomplete="off" enterkeyhint="search"><button type="button" class="btn" id="bf-go">Search</button></div>
+      <p class="help">Searches Open Library, a free public catalogue. Only what you type here is sent.</p>
+      <p class="bf-msg" id="bf-msg" aria-live="polite"></p>
+      <div id="bf-res"></div>
+      <p class="bf-man"><button type="button" class="btn" id="bf-manual">Add manually instead</button></p>
+    </div>
+    <div id="bk-card" hidden></div>
+    <div id="bk-histw" hidden><div class="grp-t">Reading history</div><div class="hist" id="bk-hist" style="margin-top:10px"></div></div>
+    <fieldset id="bk-fs" style="display:grid;gap:14px">
+    <div class="fld"><label for="b-title">Title<span class="req">Required</span></label><input type="text" id="b-title" maxlength="200" aria-describedby="e-b-title"><p class="err" id="e-b-title"></p></div>
+    <div class="fld"><label for="b-author">Author</label><input type="text" id="b-author" maxlength="120"></div>
+    <fieldset class="fld"><legend>Status</legend><div class="radios" id="b-status" style="margin-top:6px"></div></fieldset>
+    <div class="fld"><label for="b-format">Format</label><select id="b-format"></select></div>
+    <div class="fld" id="w-fin"><span class="lab" id="l-fin">Date finished<span class="opt">As much as you know</span></span>
+      <div class="datef" role="group" aria-labelledby="l-fin"><input type="text" id="b-fy" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Year finished"><select id="b-fm" aria-label="Month finished"></select><input type="text" id="b-fd" inputmode="numeric" maxlength="2" placeholder="Day" aria-label="Day finished"></div>
+      <p class="err" id="e-b-fin"></p></div>
+    <div class="fld" id="w-ab"><span class="lab" id="l-ab">Date stopped<span class="opt">As much as you know</span></span>
+      <div class="datef" role="group" aria-labelledby="l-ab"><input type="text" id="b-ay" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Year stopped"><select id="b-am" aria-label="Month stopped"></select><input type="text" id="b-ad" inputmode="numeric" maxlength="2" placeholder="Day" aria-label="Day stopped"></div>
+      <p class="err" id="e-b-ab"></p></div>
+    <div class="fld"><label for="b-rating">Your rating<span class="opt">Optional</span></label><select id="b-rating"></select></div>
+    <details class="sub" id="bk-more">
+      <summary>Additional details<span>Pages, audio, genre, series, cover, ISBN</span></summary>
+      <div class="inner">
+        <button type="button" class="btn sm look" id="bk-look" hidden>Look up missing details online</button>
+        <div class="grp-t" id="g-cons">Pages and listening</div>
+        <div class="row2" id="w-pages"><div class="fld"><label for="b-pages">Edition page count</label><input type="text" id="b-pages" inputmode="numeric"><p class="help prov" id="h-pages" hidden></p><p class="err" id="e-b-pages"></p></div>
+          <div class="fld" id="w-pread"><label for="b-pread">Pages you read</label><input type="text" id="b-pread" inputmode="numeric"><p class="err" id="e-b-pread"></p></div></div>
+        <label class="chk" id="w-pfull"><input type="checkbox" id="b-pfull"><span id="t-pfull">I read the whole edition</span></label>
+        <div class="fld" id="w-alen"><span class="lab" id="l-alen">Audiobook length</span><div class="dur" role="group" aria-labelledby="l-alen"><input type="text" id="b-alh" inputmode="numeric" aria-label="Audiobook length, hours"><span>h</span><input type="text" id="b-alm" inputmode="numeric" aria-label="Audiobook length, minutes"><span>min</span></div><p class="err" id="e-b-alen"></p></div>
+        <label class="chk" id="w-afull"><input type="checkbox" id="b-afull"><span>I listened to the whole audiobook</span></label>
+        <div class="fld" id="w-adone"><span class="lab" id="l-adone">Audiobook content you got through</span><div class="dur" role="group" aria-labelledby="l-adone"><input type="text" id="b-adh" inputmode="numeric" aria-label="Content heard, hours"><span>h</span><input type="text" id="b-adm" inputmode="numeric" aria-label="Content heard, minutes"><span>min</span></div><p class="err" id="e-b-adone"></p></div>
+        <div class="fld" id="w-lis"><span class="lab" id="l-lis2">Actual listening time<span class="opt">If you know it</span></span><div class="dur" role="group" aria-labelledby="l-lis2"><input type="text" id="b-lsh" inputmode="numeric" aria-label="Listening time, hours"><span>h</span><input type="text" id="b-lsm" inputmode="numeric" aria-label="Listening time, minutes"><span>min</span></div><p class="help">Time you really spent listening, at whatever speed. Never worked out for you.</p><p class="err" id="e-b-lis"></p></div>
+        <div class="grp-t">About the book</div>
+        <div class="fld"><label for="b-more-auth">Additional authors<span class="opt">Separate with commas</span></label><input type="text" id="b-more-auth" maxlength="240"></div>
+        <div class="row2"><div class="fld"><label for="b-genre">Primary genre</label><input type="text" id="b-genre" list="lib-genres" maxlength="40"></div>
+          <div class="fld"><label for="b-genre2">Other genres<span class="opt">Commas</span></label><input type="text" id="b-genre2" maxlength="160"></div></div>
+        <p class="help prov" id="h-genre" hidden></p>
+        <datalist id="lib-genres"></datalist>
+        <div class="row3"><div class="fld"><label for="b-series">Series</label><input type="text" id="b-series" maxlength="120"></div>
+          <div class="fld"><label for="b-spos">Book no.</label><input type="text" id="b-spos" inputmode="decimal" maxlength="6"><p class="err" id="e-b-spos"></p></div></div>
+        <div class="fld"><span class="lab">Cover<span class="opt">Optional</span></span>
+          <div class="cvedit"><div id="b-cvprev"></div><div><p class="help">JPEG, PNG, WebP or GIF, up to 15 MB. It’s resized to fit 600 × 900 and kept on this device.</p>
+            <div class="acts-row"><button type="button" class="btn sm" id="b-cvpick">Upload cover</button><button type="button" class="btn sm" id="b-cvdel" hidden>Remove</button></div>
+            <input type="file" id="b-cvfile" accept="image/jpeg,image/png,image/webp,image/gif" class="sr" tabindex="-1" aria-hidden="true"><p class="help prov" id="h-cover" hidden></p><p class="err" id="e-b-cover"></p></div></div></div>
+        <div class="grp-t">Edition and identifiers</div>
+        <div class="row2"><div class="fld"><label for="b-pub">Publication year</label><input type="text" id="b-pub" inputmode="numeric" maxlength="4"><p class="err" id="e-b-pub"></p></div>
+          <div class="fld"><label for="b-ed">Edition</label><input type="text" id="b-ed" maxlength="120" placeholder="e.g. 10th anniversary"></div></div>
+        <div class="row2"><div class="fld"><label for="b-i10">ISBN-10</label><input type="text" id="b-i10" maxlength="17"><p class="err" id="e-b-i10"></p></div>
+          <div class="fld"><label for="b-i13">ISBN-13</label><input type="text" id="b-i13" maxlength="20"><p class="err" id="e-b-i13"></p></div></div>
+        <div class="row2"><div class="fld"><label for="b-gr">Goodreads book ID</label><input type="text" id="b-gr" maxlength="40"></div>
+          <div class="fld"><label for="b-sg">StoryGraph ID</label><input type="text" id="b-sg" maxlength="80"></div></div>
+      </div>
+    </details>
+    </fieldset>
+  </div>
+  <footer class="pnl-f">
+    <button type="button" class="del" id="bk-delr" hidden>Delete this reading</button>
+    <button type="button" class="del" id="bk-delw" hidden>Delete book</button>
+    <span class="sp"></span>
+    <button type="button" class="btn" id="bk-reread" hidden>+ Add reread</button>
+    <button type="button" class="btn" id="bk-another">Save and add another</button>
+    <button type="submit" class="btn pri" id="bk-save">Save</button>
+  </footer>
+</form>
+</dialog>
+
+<dialog id="dup" aria-labelledby="dup-h"><div class="dbody"><h2 id="dup-h">Is this book already here?</h2><p id="dup-p"></p><ul class="dup-list" id="dup-list"></ul>
+  <div class="dup-opts">
+    <button type="button" data-c="reread">It’s a reread<span>Add a new reading to the book that’s already here</span></button>
+    <button type="button" data-c="edition">It’s a different edition<span>Same book, another edition, such as the audiobook</span></button>
+    <button type="button" data-c="separate">It’s a different book<span>Keep them as two separate books</span></button>
+    <button type="button" data-c="dup">It’s a duplicate<span>Don’t save this entry</span></button>
+  </div>
+  <div class="acts"><button type="button" class="btn" data-c="back">Go back and edit</button></div></div></dialog>
+
+<dialog id="lbk" aria-labelledby="lbk-h"><div class="dbody"><h2 id="lbk-h">Back up your library</h2><p id="lbk-p"></p>
+  <label class="chk"><input type="checkbox" id="lbk-cov" checked><span>Include cover images <span class="opt" id="lbk-size"></span></span></label>
+  <p class="help">Covers you upload live only on this device. Leave this on to carry them in the backup; turn it off for a smaller file that keeps every book but no images.</p>
+  <div class="acts"><button type="button" class="btn" id="lbk-no">Cancel</button><button type="button" class="btn pri" id="lbk-go">Download backup</button></div></div></dialog>
+
+<dialog id="imp" class="wide" aria-labelledby="imp-h"><div class="dbody"><div class="wh"><h2 id="imp-h">Import your reading history</h2><button type="button" class="x" data-x="close" aria-label="Close">&#10005;</button></div>
+  <p class="err" id="imp-err" hidden role="alert"></p><div id="imp-body"></div><div class="acts" id="imp-acts"></div></div></dialog>
+<dialog id="enr" class="wide" aria-labelledby="enr-h"><div class="dbody"><div class="wh"><h2 id="enr-h">Find missing book details</h2><button type="button" class="x" data-x="close" aria-label="Close">&#10005;</button></div>
+  <div id="enr-body"></div><div class="acts" id="enr-acts"></div></div></dialog>
+<dialog id="ihist" aria-labelledby="ih-h"><div class="dbody"><h2 id="ih-h">Import history</h2><p>Each import can be undone. That removes what it added and puts back what it changed; books you added yourself stay.</p><div id="ih-body"></div><div class="acts"><button type="button" class="btn" id="ih-close">Close</button></div></div></dialog>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged slide">
+  <header><span><b id="lbname"></b> <span id="lbsub" style="opacity:.65"></span></span><span style="display:flex;gap:10px;align-items:center"><button class="btn sm" id="lbdl">Download PNG</button><button class="x" id="lbx" aria-label="Close">&#10005;</button></span></header>
+  <div class="body"><button class="nav" id="lbprev" aria-label="Previous slide">&#8592;</button><div class="hold" id="lbhold"></div><button class="nav" id="lbnext" aria-label="Next slide">&#8594;</button></div>
+</div>
+
+<dialog id="ask"><div class="dbody"><h2 id="ask-h"></h2><p id="ask-p"></p><div class="acts"><button class="btn" id="ask-no">Cancel</button><button class="btn pri" id="ask-yes">Continue</button></div></div></dialog>
+<dialog id="imgdlg" class="img"><div class="dbody"><h2>Save your slide</h2><p id="img-p"></p><img id="img-out" alt=""><div class="acts"><button class="btn pri" id="img-close">Done</button></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

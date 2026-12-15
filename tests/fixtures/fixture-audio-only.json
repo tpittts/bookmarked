@@ -1,0 +1,92 @@
+{
+ "app": "Bookmarked.",
+ "kind": "library-backup",
+ "schema": 2,
+ "note": "FICTIONAL FIXTURE: audio-only reader, no durations.",
+ "works": [
+  {
+   "id": "wa0",
+   "title": "Audio One",
+   "authors": [
+    "Fixture Narrator 0"
+   ],
+   "genre": "Memoir"
+  },
+  {
+   "id": "wa1",
+   "title": "Audio Two",
+   "authors": [
+    "Fixture Narrator 1"
+   ],
+   "genre": "Memoir"
+  },
+  {
+   "id": "wa2",
+   "title": "Audio Three",
+   "authors": [
+    "Fixture Narrator 2"
+   ],
+   "genre": "Science fiction"
+  }
+ ],
+ "editions": [
+  {
+   "id": "ea0",
+   "workId": "wa0",
+   "format": "audiobook"
+  },
+  {
+   "id": "ea1",
+   "workId": "wa1",
+   "format": "audiobook"
+  },
+  {
+   "id": "ea2",
+   "workId": "wa2",
+   "format": "audiobook"
+  }
+ ],
+ "readings": [
+  {
+   "id": "ra0",
+   "workId": "wa0",
+   "editionId": "ea0",
+   "status": "completed",
+   "format": "audiobook",
+   "finished": {
+    "y": 2026,
+    "m": 3,
+    "d": 12
+   },
+   "rating": 4
+  },
+  {
+   "id": "ra1",
+   "workId": "wa1",
+   "editionId": "ea1",
+   "status": "completed",
+   "format": "audiobook",
+   "finished": {
+    "y": 2026,
+    "m": 5,
+    "d": 12
+   },
+   "rating": 4
+  },
+  {
+   "id": "ra2",
+   "workId": "wa2",
+   "editionId": "ea2",
+   "status": "completed",
+   "format": "audiobook",
+   "finished": {
+    "y": 2026,
+    "m": 9,
+    "d": 12
+   },
+   "rating": 4
+  }
+ ],
+ "imports": [],
+ "covers": {}
+}

@@ -1,0 +1,107 @@
+{
+"numFound": 2,
+"docs": [
+{
+"author_name": [
+"Andy Weir"
+],
+"cover_i": 11200092,
+"edition_count": 33,
+"first_publish_year": 2021,
+"key": "/works/OL21745884W",
+"number_of_pages_median": 496,
+"title": "Project Hail Mary",
+"subject": [
+"hard science-fiction",
+"science-fiction",
+"hard sci-fi",
+"nyt:hardcover-fiction=2021-05-23",
+"New York Times bestseller",
+"New York Times reviewed",
+"Fiction, science fiction, action & adventure",
+"Fiction, science fiction, hard science fiction",
+"End of the world",
+"Fiction",
+"Astronauts",
+"Space flight",
+"Memory disorders",
+"Survival",
+"Fin du monde",
+"Romans, nouvelles",
+"Astronautes",
+"Vol spatial",
+"Habiletés de survie",
+"FICTION / Science Fiction / Action & Adventure",
+"FICTION / Science Fiction / Hard Science Fiction",
+"FICTION / Thrillers / Suspense",
+"Survival after airplane accidents, shipwrecks",
+"nyt:trade-fiction-paperback=2022-11-13",
+"Sci-Fi"
+],
+"editions": {
+"docs": [
+{
+"key": "/books/OL29597011M",
+"title": "Project Hail Mary",
+"cover_i": 15208263,
+"language": [
+"eng"
+],
+"publisher": [
+"Random House Large Print"
+],
+"format": [
+"paperback"
+],
+"publish_year": [
+2021
+],
+"isbn": [
+"9780593395561",
+"0593395565"
+]
+}
+]
+}
+},
+{
+"author_name": [
+"Andy Weir"
+],
+"edition_count": 1,
+"first_publish_year": 2022,
+"key": "/works/OL36735881W",
+"number_of_pages_median": 1344,
+"title": "The Martian / Artemis / Project Hail Mary",
+"subject": [
+"Fiction, science fiction, general",
+"Anthology"
+],
+"editions": {
+"docs": [
+{
+"key": "/books/OL49615465M",
+"title": "Andy Weir's 3-Book Collection Set (Project Hail Mary, Artemis, the Martian)",
+"language": [
+"eng"
+],
+"publisher": [
+"Ballantine Books"
+],
+"format": [
+"Paperback"
+],
+"publish_year": [
+2022
+],
+"isbn": [
+"9781637990520",
+"1637990529"
+]
+}
+]
+}
+}
+],
+"_note": "Recorded 2026-12-14 for q='project hail mary andy weir' (top 2 of 8 kept; the rest were study guides) and for title='Project Hail Mary'&author='Andy Weir' (2 results). Trimmed to the fields the app requests; subjects cut to 25."
+}
